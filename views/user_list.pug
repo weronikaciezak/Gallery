@@ -1,0 +1,12 @@
+extends layout
+
+block content
+    h1= title
+
+    ul
+        each user in userList
+            li
+                strong #{user.first_name} #{user.last_name}
+                |  (Login: #{user.username})
+        else
+            li Brak użytkowników w bazie.

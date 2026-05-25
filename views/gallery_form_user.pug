@@ -1,0 +1,27 @@
+extends layout
+
+block content
+    h1= title
+
+    if errors && errors.length
+        div.alert.alert-danger
+            ul.mb-0
+                each error in errors
+                    li= error.msg ? error.msg : error
+
+    if messages && messages.length
+        div.alert.alert-success
+            ul.mb-0
+                each message in messages
+                    li= message
+
+    form(method='POST')
+        div.form-group
+            label(for='name') Gallery Name:
+            input#name.form-control(type='text', placeholder='min. 2 litery', name='name', required, value=(gallery && gallery.name ? gallery.name : ''))
+
+        div.form-group
+            label(for='description') Description:
+            input#description.form-control(type='text', placeholder='min. 2 litery', name='description', value=(gallery && gallery.description ? gallery.description : ''))
+
+        button.btn.btn-primary(type='submit') Submit

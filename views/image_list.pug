@@ -1,0 +1,10 @@
+extends layout
+
+block content
+    h1=title
+    if image_list.length
+    each image in image_list
+        ul
+        li #{image.name}, #{image.path}, #{image.description}, #{image.timestamps}
+    else
+        p No galleries found.

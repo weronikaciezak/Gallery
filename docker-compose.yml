@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: gallery-mongo
+    environment:
+      MONGO_INITDB_DATABASE: GalleryDB
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - gallery-net
+
+  app:
+    build: .
+    container_name: gallery-app
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/GalleryDB
+      PORT: 3000
+    depends_on:
+      - mongo
+    networks:
+      - gallery-net
+
+volumes:
+  mongo-data:
+
+networks:
+  gallery-net:
+    driver: bridge

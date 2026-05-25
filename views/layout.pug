@@ -1,0 +1,44 @@
+doctype html
+html(lang='pl-PL')
+    head
+        title= title
+
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+
+        link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB", crossorigin="anonymous")
+
+        link(rel='stylesheet', href='/stylesheets/style.css')
+
+    body
+        div(class='row' style='padding-top: 20px')
+            div(class='col-lg-2')
+                ul(class='sidebar-nav')
+                    li
+                        a(href='/') Home
+                    li
+                        a(href='/stats') Stats
+                    li
+                        a(href='/users') Users
+                    li
+                        a(href='/galleries') Galleries
+                    li
+                        a(href='/images') Images
+
+                    hr
+                    li
+                        a(href='/users/user_add') Add User
+                    if loggedUser
+                        li
+                            a(href='/galleries/gallery_add') Add Gallery
+                    li
+                        hr
+                        if loggedUser
+                            a(href='/users/user_login') Login (logged as #{loggedUser})
+                        else
+                            a(href='/users/user_login') Login (not logged in)
+                    li
+                        a(href='/users/user_logout') Logout
+            div(class='col-lg-10')
+                block content
