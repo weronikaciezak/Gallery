@@ -7,5 +7,15 @@ const gallerySchema = new Schema({
   owner: { type: Schema.Types.ObjectId, ref: "User", required: true }
 }, { date: true, collection: 'galleries' });
 
+gallerySchema.statics.findForUser = function(user) {
+  const isAdmin = user && user.username === "admin";
+  const query = isAdmin ? {} : { owner: user._id };
+
+  return this.find(query)
+      .populate("owner")
+      .sort({ name: 1 })
+      .exec();
+};
+
 module.exports = mongoose.model('Gallery', gallerySchema);
 

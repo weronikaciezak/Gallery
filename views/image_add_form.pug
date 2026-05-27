@@ -1,0 +1,39 @@
+extends layout
+
+block content
+    h1=title
+
+    if errors && errors.length
+        div.alert.alert-danger
+            ul.mb-0
+                each error in errors
+                    li= error.msg ? error.msg : error
+
+    if messages && messages.length
+        div.alert.alert-success
+            ul.mb-0
+                each message in messages
+                    li= message
+
+    form(method='POST')
+        div.form-group
+            label(for='name') Image name:
+            input#name.form-control(type='text', placeholder='min. 2 litery', name='name', required, value=(image && image.name ? image.name : ''))
+
+        div.form-group
+            label(for='description') Description:
+            input#description.form-control(type='text', placeholder='min. 2 litery', name='description', value=(image && image.description ? image.description : ''))
+
+        div.form-group
+            label(for='file') Select image:
+            input#file.form-control(type='file', name='file', required)
+
+        div.form-group
+            label(for='gallery') Gallery:
+            select#gallery.form-control(name='gallery', required)
+                option(value='') -- select gallery --
+                each gallery in galleries
+                    - var galleryId = image && image.gallery ? (image.gallery._id ? String(image.gallery._id) : String(image.gallery)) : ''
+                    option(value=gallery._id, selected=(String(gallery._id) === galleryId))= gallery.name
+
+        button.btn.btn-primary(type='submit') Upload

@@ -1,7 +1,7 @@
 doctype html
 html(lang='pl-PL')
     head
-        title= title
+        title="Gallery"
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1')
@@ -25,6 +25,8 @@ html(lang='pl-PL')
                         a(href='/galleries') Galleries
                     li
                         a(href='/images') Images
+                    li
+                        a(href='/') Browse Gallery
 
                     hr
                     li
@@ -32,6 +34,10 @@ html(lang='pl-PL')
                     if loggedUser
                         li
                             a(href='/galleries/gallery_add') Add Gallery
+                        li
+                            a(href='/images/image_upload') Upload Image
+                        li
+                            a(href='/images/image_add') Add Image
                     li
                         hr
                         if loggedUser
