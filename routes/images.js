@@ -16,8 +16,6 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 router.get("/", imageController.getImageList);
-router.get("/image_upload", authenticate, imageController.getImageUpload);
-router.post("/image_upload", authenticate, imageController.postImageUpload);
 router.get("/image_add", authenticate, imageController.getImageAdd)
 router.post("/image_add", authenticate, upload.single('image') , imageController.postImageAdd)
 router.get("/image_update", authenticate, imageController.getImageUpdate)

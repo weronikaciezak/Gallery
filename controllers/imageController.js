@@ -12,27 +12,6 @@ exports.getImageList = asyncHandler(async (req, res, next) => {
     res.render("image_list", { title: "List fo all images:", image_list: allImages });
 });
 
-exports.getImageUpload = asyncHandler(async (req, res, next) => {
-    res.render("image_upload_form", { title: "Upload Image: " });
-})
-
-exports.postImageUpload = asyncHandler(async (req, res, next) => {
-    const form = new formidable.IncomingForm({
-        uploadDir: path.join(__dirname, "../public/images"),
-        multiples: false,
-        keepExtensions: true
-    });
-
-    let messages = [];
-    await form.parse(req, (err, fields, files) => {
-        if (err) {
-            messages.push("Image upload failed.");
-        } else {
-            messages.push("Image uploaded successfully.");
-        }
-        res.render("image_upload_form", {title: "Upload Image: ", messages: messages});
-    })
-})
 
 exports.getImageAdd = asyncHandler(async (req, res, next) => {
     const allGalleries = await gallery.findForUser(req.user);
