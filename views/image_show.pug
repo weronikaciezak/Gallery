@@ -1,0 +1,9 @@
+extends layout
+
+block content
+    h1= "Show image"
+    button.btn.btn-primary
+        a(href='/galleries/gallery_browse') Go back
+
+    div(style='width:100%; overflow: hidden;')
+        img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')

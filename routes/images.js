@@ -20,5 +20,9 @@ router.get("/image_upload", authenticate, imageController.getImageUpload);
 router.post("/image_upload", authenticate, imageController.postImageUpload);
 router.get("/image_add", authenticate, imageController.getImageAdd)
 router.post("/image_add", authenticate, upload.single('image') , imageController.postImageAdd)
+router.get("/image_update", authenticate, imageController.getImageUpdate)
+router.post("/image_update", authenticate, imageController.postImageUpdate)
+router.get("/image_delete", authenticate, imageController.getImageDelete)
+router.get("/image_show", authenticate, imageController.getImageShow)
 
 module.exports = router;

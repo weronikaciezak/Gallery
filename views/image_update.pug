@@ -1,0 +1,26 @@
+extends layout
+
+block content
+    h1= "Update Image"
+    div(style='width:200px; overflow: hidden;')
+        img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
+
+    form(method='POST' enctype='application/x-www-form-urlencoded')
+        div.form-group
+            label(for='name') Name:
+            input.form-control(type='text' name='name' id='name' value=image.name required)
+        div.form-group
+            label(for='description') Description:
+            textarea.form-control(name='description' id='description')= image.description
+        div.form-group
+            label(for='gallery') Gallery:
+            select.form-control(name='gallery_id' id='gallery')
+                each g in galleries
+                    option(value=g._id, selected=(String(image.gallery) === String(g._id)))= g.name
+
+        button.btn.btn-primary(type="submit") Update
+
+    if messages
+        ul
+            for message in messages
+                li!= message

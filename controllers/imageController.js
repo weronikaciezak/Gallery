@@ -1,11 +1,11 @@
-const image = require("../models/image");
+const asyncHandler = require("express-async-handler");
+const {body, validationResult} = require("express-validator");
 const formidable = require("formidable");
 const path = require("path");
 
-const asyncHandler = require("express-async-handler");
-const {body, validationResult} = require("express-validator");
 const gallery = require("../models/gallery");
 const user = require("../models/user");
+const image = require("../models/image");
 
 exports.getImageList = asyncHandler(async (req, res, next) => {
     const allImages = await image.find({}).exec();
@@ -97,3 +97,59 @@ exports.postImageAdd = [
         }
     }
 ];
+
+exports.getImageUpdate = asyncHandler(async (req, res, next) => {
+    let allGalleries;
+    if(req.user.username === "admin") {
+        allGalleries = await gallery.find({}).exec();
+    } else {
+        allGalleries = await gallery.findForUser(req.user);
+    }
+
+    const imageObj = await image.findOne({_id: req.query.image_id }).exec();
+
+    res.render("image_update", {
+        title: "Update Image",
+        messages: [],
+        image: imageObj,
+        galleries: allGalleries,
+    })
+});
+
+exports.postImageUpdate = asyncHandler(async (req, res, next) => {
+   const filter = { _id: req.query.image_id };
+   const update = {
+       name: req.body.name,
+       description: req.body.description,
+       gallery: req.body.gallery_id,
+   }
+
+   let doc = await image.findOneAndUpdate(filter, update);
+
+   if(doc) {
+       res.redirect("../galleries/gallery_browse");
+   } else {
+       res.send('Image update error');
+   }
+});
+
+exports.getImageDelete = asyncHandler(async (req, res, next) => {
+    const filter = { _id: req.query.image_id };
+
+    let doc = await image.findOneAndDelete(filter);
+
+    if(doc) {
+        res.redirect("../galleries/gallery_browse");
+    } else {
+        res.send('Image not deleted');
+    }
+});
+
+exports.getImageShow = asyncHandler(async (req, res, next) => {
+    const imageObj = await image.findOne({_id: req.query.image_id }).exec();
+
+    res.render("image_show", {
+        title: "Show Image",
+        image: imageObj,
+    });
+});

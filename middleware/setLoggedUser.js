@@ -11,9 +11,7 @@ const setLoggedUser = (req, res, next) => {
       res.locals.loggedUser = decoded.username;
       res.locals.isAdmin = decoded.username === "admin";
     }
-  } catch (err) {
-    // Token invalid or expired - user not logged in
-  }
+  } catch (err) {}
 
   next();
 };
