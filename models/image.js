@@ -9,4 +9,8 @@ const ImageSchema = new Schema ({
     gallery: { type: Schema.Types.ObjectId, ref: "Gallery", required: true }
 }, { collection: 'images' });
 
+ImageSchema.statics.findForGallery = function(galleryId) {
+    return this.find({ gallery: galleryId }).exec();
+};
+
 module.exports = mongoose.model("Image", ImageSchema);

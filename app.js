@@ -5,6 +5,7 @@ const app = express();
 app.set('view engine', 'pug');
 app.set('views', './views');
 const mongoose = require('mongoose');
+const path = require('path');
 
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
@@ -19,6 +20,7 @@ async function main() {
 }
 main().catch((err) => {console.log(err)});
 
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cookieParser());

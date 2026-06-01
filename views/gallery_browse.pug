@@ -1,0 +1,27 @@
+extends layout
+
+block content
+    h1= "Browse Gallery"
+    p Select gallery:
+    form(method='GET')
+        select.form-control(name='galleryId', onchange='this.form.submit()')
+            each g in galleries
+                option(value=g._id, selected=(selectedGallery && String(selectedGallery._id) === String(g._id)))= g.name
+        button.btn.btn-primary(type="submit") Submit
+
+    if images
+        div(style="display:flex; flex-wrap:wrap;")
+            each image in images
+                div(style='display:flex; flex-direction:column; width:20%; padding:5px; justify-content: space-between;')
+                    div(style='height:200px; overflow: hidden;')
+                        img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
+                    div(style='overflow-wrap: break-word;')
+                        h2 #{image.name}
+                        a #{image.description}
+    else
+        p There are no any images.
+
+    if messages
+        ul
+            for message in messages
+                li!= message

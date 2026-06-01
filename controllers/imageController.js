@@ -17,7 +17,6 @@ exports.getImageUpload = asyncHandler(async (req, res, next) => {
 })
 
 exports.postImageUpload = asyncHandler(async (req, res, next) => {
-
     const form = new formidable.IncomingForm({
         uploadDir: path.join(__dirname, "../public/images"),
         multiples: false,
@@ -36,20 +35,13 @@ exports.postImageUpload = asyncHandler(async (req, res, next) => {
 })
 
 exports.getImageAdd = asyncHandler(async (req, res, next) => {
-    const isAdmin = req.user && req.user.username === "admin";
-    let allGalleries;
-
-    if (isAdmin) {
-        allGalleries = await gallery.find({}).populate("owner").sort({ name: 1 }).exec();
-    } else {
-        allGalleries = await gallery.find({ owner: req.user._id }).populate("owner").sort({ name: 1 }).exec();
-    }
+    const allGalleries = await gallery.findForUser(req.user);
 
     res.render("image_add_form", {
+        title: "Add Image",
         messages: [],
         galleries: allGalleries,
-        errors: [],
-        title: "Add Image"
+        errors: []
     });
 })
 
@@ -59,38 +51,49 @@ exports.postImageAdd = [
         .notEmpty().withMessage("Image name is required")
         .isLength({ min: 2 })
         .escape(),
-    body("description")
-        .trim()
-        .escape(),
-    body("gallery"),
-    body("image"),
+    body("description").trim().escape(),
+    body("gallery").notEmpty().withMessage("Gallery is required").escape(),
 
-    asyncHandler(async (req, res, next) => {
+    async (req, res, next) => {
+        console.log("Body:", req.body);
+        console.log("File:", req.file);
+
         const errors = validationResult(req);
-
-        const allGalleries = await gallery.findForUser(req.user);
 
         if (!errors.isEmpty()) {
             return res.render("image_add_form", {
                 title: "Add Image",
-                galleries: allGalleries,
-                errors: errors.array(),
-                messages: []
+                messages: errors.array().map(err => err.msg),
+                galleries: await gallery.findForUser(req.user)
             });
         }
 
-        await new image({
-            name: req.body.name,
-            description: req.body.description,
-            image: req.body.image,
-            gallery: req.body.gallery,
-        }).save();
+        try {
+            if (!req.file) {
+                return res.render("image_add_form", {
+                    title: "Add Image",
+                    errors: ["Proszę wybrać plik."],
+                    galleries: await gallery.findForUser(req.user)
+                });
+            }
 
-        res.render("image_add_form", {
-            title: "Add Image",
-            galleries: allGalleries,
-            errors: [],
-            messages: ["Image added successfully."]
-        });
-    })
+            const newImage = new image({
+                name: req.body.name,
+                description: req.body.description,
+                path: '/images/' + req.file.filename,
+                gallery: req.body.gallery
+            });
+
+            await newImage.save();
+
+            res.render("image_add_form", {
+                title: "Add Image",
+                messages: ["Obrazek zapisany pomyślnie!"],
+                galleries: await gallery.findForUser(req.user)
+            });
+        } catch (err) {
+            console.error(err);
+            res.status(500).send("Błąd podczas zapisu do bazy danych.");
+        }
+    }
 ];
