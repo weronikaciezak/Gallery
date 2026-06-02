@@ -130,7 +130,6 @@ exports.getImageShow = asyncHandler(async (req, res, next) => {
     }
 
     res.render("image_show", {
-        title: imageObj.name,
         image: imageObj,
         comments: await comment.findForImage(imageObj._id)
     });

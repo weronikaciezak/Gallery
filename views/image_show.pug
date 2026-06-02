@@ -10,7 +10,8 @@ block content
             img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
 
         div
-            h2=title
+            h2=image.name
+            h6=image.description
             hr
             form(action=`/images/${image._id}/comments`, method="POST")
                 .card-footer.py-3.border-0(style="background-color: #f8f9fa;")
@@ -41,7 +42,7 @@ block content
                                             .card-body.p-4
                                                 div
                                                     h5= comment.author
-                                                    p.small= comment.createdAt
+                                                    p.small= comment.createdAt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' })
                                                     p= comment.content
                                                     .d-flex.justify-content-between.align-items-center
                                                         .d-flex.align-items-center
