@@ -12,6 +12,7 @@ const usersRouter = require('./routes/users');
 var imagesRouter= require('./routes/images');
 const galleriesRouter = require('./routes/galleries');
 const statsRouter = require('./routes/stats');
+const commentsRouter = require('./routes/comments');
 const setLoggedUser = require('./middleware/setLoggedUser');
 
 const mongoDB = "mongodb://localhost:27017/GalleryDB";
@@ -31,5 +32,6 @@ app.use('/users', usersRouter);
 app.use('/images', imagesRouter);
 app.use('/galleries', galleriesRouter);
 app.use('/stats', statsRouter);
+app.use('/', commentsRouter);
 
 module.exports = app;

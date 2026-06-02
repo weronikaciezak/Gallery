@@ -19,12 +19,14 @@ block content
                         h2 #{image.name}
                         a #{image.description}
                     div(style='font-size: 0.1rem; overflow-wrap: break-word; display:flex; justify-content: space-between;')
-                        a(href='/images/image_show?image_id=' + image._id)
+                        a(href=`/images/image/${image._id}`)
                             button.btn.btn-primary(type=' submit') Show
                         a(href='/images/image_update?image_id=' + image._id + '&gallery_id=' + sel_gallery)
                             button.btn.btn-primary(type=' submit') Update
                         a(href='/images/image_delete?image_id=' + image._id)
                             button.btn.btn-primary(type=' submit') Delete
+
+
     else
         p There are no any images.
 

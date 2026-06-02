@@ -6,6 +6,7 @@ const path = require("path");
 const gallery = require("../models/gallery");
 const user = require("../models/user");
 const image = require("../models/image");
+const comment = require("../models/comment");
 
 exports.getImageList = asyncHandler(async (req, res, next) => {
     const allImages = await image.find({}).exec();
@@ -34,9 +35,6 @@ exports.postImageAdd = [
     body("gallery").notEmpty().withMessage("Gallery is required").escape(),
 
     async (req, res, next) => {
-        console.log("Body:", req.body);
-        console.log("File:", req.file);
-
         const errors = validationResult(req);
 
         if (!errors.isEmpty()) {
@@ -125,10 +123,15 @@ exports.getImageDelete = asyncHandler(async (req, res, next) => {
 });
 
 exports.getImageShow = asyncHandler(async (req, res, next) => {
-    const imageObj = await image.findOne({_id: req.query.image_id }).exec();
+    const imageObj = await image.findOne({_id: req.params.id }).exec();
+
+    if (!imageObj) {
+        return res.status(404).send("Nie znaleziono zdjęcia");
+    }
 
     res.render("image_show", {
-        title: "Show Image",
+        title: imageObj.name,
         image: imageObj,
+        comments: await comment.findForImage(imageObj._id)
     });
 });

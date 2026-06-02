@@ -1,9 +1,56 @@
 extends layout
 
 block content
-    h1= "Show image"
     button.btn.btn-primary
         a(href='/galleries/gallery_browse') Go back
 
-    div(style='width:100%; overflow: hidden;')
-        img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
+    div(style='display: flex; flex-direction: row; width: 100%;')
+
+        div(style='width:60%; overflow: hidden;')
+            img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
+
+        div
+            h2=title
+            hr
+            form(action=`/images/${image._id}/comments`, method="POST")
+                .card-footer.py-3.border-0(style="background-color: #f8f9fa;")
+                    .d-flex.flex-start.w-100
+                        img.rounded-circle.shadow-1-strong.me-3(
+                            src="/path/to/user-avatar.jpg"
+                            width="40" height="40"
+                        )
+                        .form-outline.w-100
+                            textarea.form-control(name="content" rows="4" style="background: #fff;" placeholder="Dodaj komentarz...")
+                    .float-end.mt-2.pt-1
+                        button.btn.btn-primary.btn-sm(type="submit") Opublikuj
+
+            if comments
+                section(style="background-color: #e7effd; width: 100%;")
+                    .container.my-5.py-5.text-body
+                        .row.d-flex.justify-content-center
+                            .col-md-11.col-lg-9.col-xl-7
+                                each comment, index in comments
+                                    .d-flex.flex-start(class=index < comments.length - 1 ? 'mb-4' : '')
+                                        img.rounded-circle.shadow-1-strong.me-3(
+                                            src=comment.avatar
+                                            alt="avatar"
+                                            width="65"
+                                            height="65"
+                                        )
+                                        .card.w-100
+                                            .card-body.p-4
+                                                div
+                                                    h5= comment.author
+                                                    p.small= comment.createdAt
+                                                    p= comment.content
+                                                    .d-flex.justify-content-between.align-items-center
+                                                        .d-flex.align-items-center
+                                                            a.link-muted.me-2(href="#!")
+                                                                i.fas.fa-thumbs-up.me-1
+                                                                | #{comment.likes}
+                                                            a.link-muted(href="#!")
+                                                                i.fas.fa-thumbs-down.me-1
+                                                                | #{comment.dislikes}
+                                                        a.link-muted(href="#!")
+                                                            i.fas.fa-reply.me-1
+                                                            | Reply

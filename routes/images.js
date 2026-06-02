@@ -21,6 +21,6 @@ router.post("/image_add", authenticate, upload.single('image') , imageController
 router.get("/image_update", authenticate, imageController.getImageUpdate)
 router.post("/image_update", authenticate, imageController.postImageUpdate)
 router.get("/image_delete", authenticate, imageController.getImageDelete)
-router.get("/image_show", authenticate, imageController.getImageShow)
+router.get("/image/:id", authenticate, imageController.getImageShow);
 
 module.exports = router;
