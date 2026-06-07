@@ -1,0 +1,20 @@
+extends layout
+
+block content
+    h1= "Your Galleries"
+
+    if messages
+        ul
+            for message in messages
+                li!= message
+
+    div('display:flex; flex-direction:row; gap:10px; flex-wrap:wrap;')
+        each gallery in galleries
+            div(style='display:flex; flex-direction:column; width:20%; padding:5px; justify-content: space-between;')
+                p #{gallery.name}
+                p #{gallery.description}
+
+                a(href='/galleries/gallery_update?gallery_id=' + gallery._id)
+                    button.btn.btn-primary(type=' submit') Update
+                a(href='/galleries/gallery_delete?gallery_id=' + gallery._id)
+                    button.btn.btn-primary(type=' submit') Delete

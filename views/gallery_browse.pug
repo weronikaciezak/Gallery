@@ -7,7 +7,6 @@ block content
         select.form-control(name='galleryId', onchange='this.form.submit()')
             each g in galleries
                 option(value=g._id, selected=(selectedGallery && String(selectedGallery._id) === String(g._id)))= g.name
-        button.btn.btn-primary(type="submit") Submit
 
     if images
         div(style="display:flex; flex-wrap:wrap;")
