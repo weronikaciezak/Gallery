@@ -11,23 +11,49 @@ block content
     if images
         div(style="display:flex; flex-wrap:wrap;")
             each image in images
-                div(style='display:flex; flex-direction:column; width:20%; padding:5px; justify-content: space-between;')
-                    div(style='height:200px; overflow: hidden;')
-                        img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
-                    div(style='overflow-wrap: break-word;')
-                        h2 #{image.name}
-                        a #{image.description}
-                    div(style='font-size: 0.1rem; overflow-wrap: break-word; display:flex; justify-content: space-between;')
-                        a(href=`/images/image/${image._id}`)
-                            button.btn.btn-primary(type=' submit') Show
-                        a(href='/images/image_update?image_id=' + image._id + '&gallery_id=' + sel_gallery)
-                            button.btn.btn-primary(type=' submit') Update
-                        a(href='/images/image_delete?image_id=' + image._id)
-                            button.btn.btn-primary(type=' submit') Delete
+                div.image-card(style='position:relative; display:flex; flex-direction:column; width:20%; padding:5px; justify-content: space-between;')
+                    a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;')
+                        div(style='height:200px; overflow: hidden; position:relative;')
+                            img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down; width: 100%; height: 100%;')
+
+                        div(style='overflow-wrap: break-word; margin-top: 5px;')
+                            h2(style='font-size: 1.2rem; margin: 5px 0;') #{image.name}
+                            span(style='color: #666;') #{image.description}
+
+                    button.btn-edit-image(type='button', data-bs-toggle='modal', data-bs-target=`#editModal${image._id}`, style='position:absolute; top:10px; right:10px; width:35px; height:35px; padding:0; display:none; background:#007bff; color:white; border:none; border-radius:4px; font-size:18px; cursor:pointer; z-index: 10;')
+                        | ✏️
+
+                div.modal.fade(id=`editModal${image._id}`, tabindex='-1')
+                    div.modal-dialog.modal-dialog-centered
+                        div.modal-content
+                            div.modal-header
+                                h5.modal-title Update Image
+                                button.btn-close(type='button', data-bs-dismiss='modal')
+                            div.modal-body
+                                form(method='POST', action=`/images/image_update?image_id=${image._id}&current_gallery_id=${selectedGallery ? selectedGallery._id : ''}`)
+                                    div.mb-3
+                                        label.form-label Name:
+                                        input.form-control(type='text', name='name', value=image.name, required)
+                                    div.mb-3
+                                        label.form-label Description:
+                                        textarea.form-control(name='description')= image.description
+                                    div.mb-3
+                                        label.form-label(for='gallery') Gallery:
+                                        select.form-control(name='gallery_id' id='gallery')
+                                            each g in galleries
+                                                - const isSelected = (image.gallery && image.gallery._id && String(image.gallery._id) === String(g._id))
+                                                option(value=g._id, selected=isSelected)= g.name
+
+                                    div.mb-3
+                                        a.btn.bg-danger(href=`/images/image_delete?image_id=${image._id}&current_gallery_id=${selectedGallery ? selectedGallery._id : ''}`) Delete image
+
+                                    div.modal-footer
+                                        button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel
+                                        button.btn.btn-primary(type='submit') Save
+            else
+                p There are no images.
 
 
-    else
-        p There are no any images.
 
     if messages
         ul

@@ -10,3 +10,12 @@ a {
 * {
   box-sizing: border-box;
 }
+
+.image-card:hover .btn-edit-image {
+  display: inline-block !important;
+}
+
+.btn-edit-image:hover {
+  background-color: #749dc6 !important;
+  transform: scale(1.1);
+}

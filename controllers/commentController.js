@@ -18,7 +18,7 @@ exports.postComment = [
 
         const newComment = new comment ({
             content: req.body.content,
-            author: res.locals.loggedUser,
+            author: res.locals.loggedUser.username,
             image: req.params.imageId,
             createdAt: new Date(),
         });

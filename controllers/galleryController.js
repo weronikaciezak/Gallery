@@ -67,7 +67,7 @@ exports.getGalleryBrowse = asyncHandler(async (req, res) => {
 
     let images = [];
     if (selectedGallery) {
-        images = await image.find({ gallery: selectedGallery._id }).exec();
+        images = await image.find({ gallery: selectedGallery._id }).populate({ path: "gallery", populate: { path: "owner" } }).exec();
     }
 
     res.render("gallery_browse", {
@@ -84,7 +84,7 @@ exports.postGalleryBrowse = asyncHandler(async (req, res) => {
 
     const [allGalleries, selectedGallery, images] = await Promise.all([
         gallery.findForUser(req.user),
-        gallery.findById(galleryId).populate("owner").exec(),
+        gallery.findById(galleryId).populate("owner").populate('gallery').exec(),
         image.find({ gallery: galleryId }).exec()
     ]);
 

@@ -3,6 +3,9 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
 const { body, validationResult } = require("express-validator");
+const image = require("../models/image");
+const gallery = require("../models/gallery");
+const setLoggedUser = require("../middleware/setLoggedUser");
 
 exports.userList = asyncHandler(async (req, res) => {
     const allUsers = await user.find({}).exec();
@@ -112,14 +115,34 @@ exports.postUserLogin = asyncHandler(async (req, res) => {
     }, process.env.JWT_SECRET, { expiresIn: '1h' });
     res.cookie('mytoken', token, { maxAge: 600000 });
 
-    return res.render('index', {
-        title: 'Express',
-        loggedUser: foundUser.username
-    });
+    return res.redirect("../images/all");
 });
 
 exports.getUserLogout = asyncHandler(async (req, res) => {
+
     res.clearCookie('mytoken');
     res.render('index', { title: "Express", loggedUser: req.loggedUser });
-})
+});
+
+exports.getUserDelete = asyncHandler(async (req, res) => {
+    const userId = req.query.user_id;
+    const userGalleries = await gallery.find({ owner: userId }).select('_id').exec();
+
+    const galleryIds = userGalleries.map(g => g._id);
+
+    if (galleryIds.length > 0) {
+        await image.deleteMany({ gallery: { $in: galleryIds } });
+    }
+    await gallery.deleteMany({ owner: userId });
+
+    const deletedUser = await user.findByIdAndDelete(userId);
+
+    if (deletedUser) {
+        res.redirect("/users");
+    } else {
+        res.render("users", {
+            messages: ["User delete error."]
+        });
+    }
+});
 

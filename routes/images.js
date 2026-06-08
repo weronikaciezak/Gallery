@@ -18,9 +18,9 @@ const upload = multer({ storage: storage });
 router.get("/", imageController.getImageList);
 router.get("/image_add", authenticate, imageController.getImageAdd)
 router.post("/image_add", authenticate, upload.single('image') , imageController.postImageAdd)
-router.get("/image_update", authenticate, imageController.getImageUpdate)
 router.post("/image_update", authenticate, imageController.postImageUpdate)
 router.get("/image_delete", authenticate, imageController.getImageDelete)
 router.get("/image/:id", authenticate, imageController.getImageShow);
+router.get("/all", authenticate, imageController.getImages);
 
 module.exports = router;

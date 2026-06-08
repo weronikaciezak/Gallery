@@ -3,10 +3,19 @@ extends layout
 block content
     h1= title
 
+    if messages
+        ul
+            for message in messages
+                li!= message
+
     ul
         each user in userList
-            li
-                strong #{user.first_name} #{user.last_name}
-                |  (Login: #{user.username})
+            div
+                li
+                    strong #{user.first_name} #{user.last_name}
+                    |  (Login: #{user.username})
+                if isAdmin
+                    a(href=`/users/user_delete?user_id=${user._id}`)
+                        button.btn.btn-primary(type=' submit') Delete
         else
             li Brak użytkowników w bazie.

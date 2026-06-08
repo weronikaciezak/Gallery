@@ -8,7 +8,11 @@ const setLoggedUser = (req, res, next) => {
     const token = req.cookies.mytoken;
     if (token) {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      res.locals.loggedUser = decoded.username;
+      res.locals.loggedUser = {
+        _id: decoded._id,
+        username: decoded.username,
+        isAdmin: decoded.username === "admin"
+      };
       res.locals.isAdmin = decoded.username === "admin";
     }
   } catch (err) {}

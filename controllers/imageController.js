@@ -49,7 +49,7 @@ exports.postImageAdd = [
             if (!req.file) {
                 return res.render("image_add_form", {
                     title: "Add Image",
-                    errors: ["Proszę wybrać plik."],
+                    errors: ["Choose file."],
                     galleries: await gallery.findForUser(req.user)
                 });
             }
@@ -65,36 +65,20 @@ exports.postImageAdd = [
 
             res.render("image_add_form", {
                 title: "Add Image",
-                messages: ["Obrazek zapisany pomyślnie!"],
+                messages: ["Image saved successfully!"],
                 galleries: await gallery.findForUser(req.user)
             });
         } catch (err) {
             console.error(err);
-            res.status(500).send("Błąd podczas zapisu do bazy danych.");
+            res.status(500).send("Database error.");
         }
     }
 ];
 
-exports.getImageUpdate = asyncHandler(async (req, res, next) => {
-    let allGalleries;
-    if(req.user.username === "admin") {
-        allGalleries = await gallery.find({}).exec();
-    } else {
-        allGalleries = await gallery.findForUser(req.user);
-    }
-
-    const imageObj = await image.findOne({_id: req.query.image_id }).exec();
-
-    res.render("image_update", {
-        title: "Update Image",
-        messages: [],
-        image: imageObj,
-        galleries: allGalleries,
-    })
-});
-
 exports.postImageUpdate = asyncHandler(async (req, res, next) => {
    const filter = { _id: req.query.image_id };
+   const currentGalleryId = req.query.current_gallery_id;
+
    const update = {
        name: req.body.name,
        description: req.body.description,
@@ -103,34 +87,49 @@ exports.postImageUpdate = asyncHandler(async (req, res, next) => {
 
    let doc = await image.findOneAndUpdate(filter, update);
 
-   if(doc) {
-       res.redirect("../galleries/gallery_browse");
-   } else {
-       res.send('Image update error');
-   }
+    if (doc) {
+        if (currentGalleryId) {
+            res.redirect(`../galleries/gallery_browse?galleryId=${currentGalleryId}`);
+        } else {
+            res.redirect("../galleries/gallery_browse");
+        }
+    } else {
+        res.send('Image update error');
+    }
 });
 
 exports.getImageDelete = asyncHandler(async (req, res, next) => {
     const filter = { _id: req.query.image_id };
+    const currentGalleryId = req.query.current_gallery_id;
 
     let doc = await image.findOneAndDelete(filter);
 
-    if(doc) {
-        res.redirect("../galleries/gallery_browse");
+    if (doc) {
+        if (currentGalleryId) {
+            res.redirect(`../galleries/gallery_browse?galleryId=${currentGalleryId}`);
+        } else {
+            res.redirect("../galleries/gallery_browse");
+        }
     } else {
         res.send('Image not deleted');
     }
 });
 
 exports.getImageShow = asyncHandler(async (req, res, next) => {
-    const imageObj = await image.findOne({_id: req.params.id }).exec();
+    const imageObj = await image.findOne({_id: req.params.id }).populate('gallery').exec();
 
     if (!imageObj) {
-        return res.status(404).send("Nie znaleziono zdjęcia");
+        return res.status(404).send("Image not found");
     }
 
     res.render("image_show", {
         image: imageObj,
-        comments: await comment.findForImage(imageObj._id)
+        comments: await comment.findForImage(imageObj._id),
     });
+});
+
+exports.getImages = asyncHandler(async (req, res, next) => {
+    res.render("discover", {
+        images: await image.find({}).populate({ path: "gallery", populate: { path: "owner" } }).exec()
+    })
 });
