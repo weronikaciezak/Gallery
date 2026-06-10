@@ -3,10 +3,16 @@ extends layout
 block content
     h2 Discover
     if images && images.length > 0
-        div(style='column-count: 4; column-gap: 10px; width: 100%; margin 10rem;')
+        div(style='column-count: 4; column-gap: 10px; width: 100%;')
             each image in images
-                div(style='display: inline-block; width: 100%; margin-bottom: 10px; background: #f8f9fa; border-radius: 5px; overflow: hidden; break-inside: avoid;')
-                    a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;')
-                        img(src=image.path alt=image.path style='display: block; width: 100%; height: auto; object-fit: cover;')
+                div.image-card2(style='display: inline-block; width: 100%; margin-bottom: 10px; background: #f8f9fa; border-radius: 5px; overflow: hidden; break-inside: avoid; position: relative;')
+                    a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
+
+                        img.gallery-img(src=image.path alt=image.path style='display: block; width: 100%; height: auto; object-fit: cover;')
+
+                        div.image-overlay
+                            h3.overlay-title #{image.name}
+                            p.overlay-desc #{image.description}
     else
         p No images yet.
+

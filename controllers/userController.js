@@ -50,7 +50,8 @@ exports.postUserAdd = [
             first_name: bodyData.first_name,
             last_name: bodyData.last_name,
             username: bodyData.username,
-            password: passwordHash
+            password: passwordHash,
+            // picture_path: '/profile-pictures/' + req.file.filename
         };
 
         if (!errors.isEmpty()) {

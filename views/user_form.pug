@@ -16,6 +16,10 @@ block content
                     li= message
 
     form(method='POST')
+        //div.form-group
+        //    label(for='file') Select profile picture:
+        //    input#file.form-control(type='file', name='image', required)
+
         div.form-group
             label(for='first_name') First Name:
             input#first_name.form-control(type='text', placeholder='min. 2 litery', name='first_name', required, value=(user && user.first_name ? user.first_name : ''))

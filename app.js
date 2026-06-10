@@ -6,10 +6,30 @@ app.set('view engine', 'pug');
 app.set('views', './views');
 const mongoose = require('mongoose');
 const path = require('path');
+const swaggerJsdoc = require("swagger-jsdoc");
+const swaggerUi = require("swagger-ui-express");
+
+const options = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "Gallery API",
+      version: "1.0.0",
+      description: "Dokumentacja API",
+    },
+    servers: [
+      {
+        url: "http://localhost:3000",
+      },
+    ],
+  },
+  apis: ["./routes/*.js"],
+};
+const swaggerSpec = swaggerJsdoc(options);
 
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
-var imagesRouter= require('./routes/images');
+const imagesRouter = require('./routes/images');
 const galleriesRouter = require('./routes/galleries');
 const statsRouter = require('./routes/stats');
 const commentsRouter = require('./routes/comments');
@@ -21,6 +41,7 @@ async function main() {
 }
 main().catch((err) => {console.log(err)});
 
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
