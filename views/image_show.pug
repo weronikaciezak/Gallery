@@ -1,56 +1,34 @@
 extends layout
 
 block content
-    button.btn.btn-primary(type='button', onclick='window.history.back()') Go back
+    div(style='display: flex; flex-direction: row; width: 100%; gap: 10px;')
 
-    div(style='display: flex; flex-direction: row; width: 100%;')
+        div(style='width:60%; height: 90vh; overflow: hidden; display: flex; align-items: flex-start; justify-content: center;')
+            img(src=image.path alt=image.path style='display:block; max-width:100%; max-height: 100%; object-fit:scale-down;')
 
-        div(style='width:60%; overflow: hidden;')
-            img(src=image.path alt=image.path style='display:block; max-width:100%; object-fit:scale-down;')
+        div(style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background: #f8f9fa; width: 40%; height: 90vh; overflow-y: auto;')
 
-        div
+            button.btn.btn-primary(type='button', onclick='window.history.back()') Go back
+            div(style='height: 10px;')
             h2=image.name
             h6=image.description
+            h8=image.gallery.owner.username
+            a(href=`/galleries/${image.gallery._id}` style='text-decoration: none; color: inherit;') View gallery
             hr
+
             form(action=`/images/${image._id}/comments`, method="POST")
-                .card-footer.py-3.border-0(style="background-color: #f8f9fa;")
-                    .d-flex.flex-start.w-100
-                        img.rounded-circle.shadow-1-strong.me-3(
-                            src="/path/to/user-avatar.jpg"
-                            width="40" height="40"
-                        )
-                        .form-outline.w-100
-                            textarea.form-control(name="content" rows="4" style="background: #fff;" placeholder="Dodaj komentarz...")
-                    .float-end.mt-2.pt-1
+                div(style='gap: 10px; display: flex; flex-direction: column;')
+                    textarea.form-control(name="content" rows="4" style="background: #fff;" placeholder="Dodaj komentarz...")
+                    div(style='display: flex; justify-content: flex-end; padding-bottom: 20px;')
                         button.btn.btn-primary.btn-sm(type="submit") Opublikuj
 
             if comments
-                section(style="background-color: #e7effd; width: 100%;")
-                    .container.my-5.py-5.text-body
-                        .row.d-flex.justify-content-center
-                            .col-md-11.col-lg-9.col-xl-7
-                                each comment, index in comments
-                                    .d-flex.flex-start(class=index < comments.length - 1 ? 'mb-4' : '')
-                                        img.rounded-circle.shadow-1-strong.me-3(
-                                            src=comment.avatar
-                                            alt="avatar"
-                                            width="65"
-                                            height="65"
-                                        )
-                                        .card.w-100
-                                            .card-body.p-4
-                                                div
-                                                    h5= comment.author
-                                                    p.small= comment.createdAt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' })
-                                                    p= comment.content
-                                                    .d-flex.justify-content-between.align-items-center
-                                                        .d-flex.align-items-center
-                                                            a.link-muted.me-2(href="#!")
-                                                                i.fas.fa-thumbs-up.me-1
-                                                                | #{comment.likes}
-                                                            a.link-muted(href="#!")
-                                                                i.fas.fa-thumbs-down.me-1
-                                                                | #{comment.dislikes}
-                                                        a.link-muted(href="#!")
-                                                            i.fas.fa-reply.me-1
-                                                            | Reply
+                section(style="width: 100%; gap: 10px; display: flex; flex-direction: column;")
+                    each comment in comments
+                        div(style="display: flex; flex-direction: column; border: 1px solid #ccc; padding: 10px; border-radius: 5px; background: #fff;")
+                            div(style="display: flex; flex-direction: row; align-items: flex-end; gap: 10px;")
+                                h5= comment.author
+                                p.small= comment.createdAt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' })
+                            p(style='word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; max-width: 100%; margin: 0')= comment.content
+
+

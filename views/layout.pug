@@ -6,20 +6,19 @@ html(lang='pl-PL')
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1')
 
+        link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css")
         link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
             integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB", crossorigin="anonymous")
         script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")
         link(rel='stylesheet', href='/stylesheets/style.css')
 
     body
-        header(class='py-3 text-center border-bottom')
-            h1(class='mb-0') Gallery
-
         nav(class="navbar bg-dark navbar-dark")
             div(class="container-fluid")
                 ul(class="navbar-nav")
                     li(class="nav-item")
-                        a(class="nav-link active" href="/") Home
+                        div(class="navbar-brand")
+                            a(href="/images/all" style='text-decoration: none;') Gallery
                 ul(class="navbar-nav")
                     if loggedUser
                         li(class="nav-item")
@@ -28,64 +27,73 @@ html(lang='pl-PL')
                         li(class="nav-item")
                             a(class="nav-link active" href='/users/user_login') Login
 
-        div(class='row')
-            div(class='col-lg-2' style='padding-top: 20px')
-                ul(class='sidebar-nav')
-                    h3 Gallery
-                    hr
-                    if loggedUser
-                        //li
-                        //    a(href='/') Home
-                        //li
-                        //    a(href='/stats') Stats
-                        //li
-                        //    a(href='/users') Users
-                        //li
-                        //    a(href='/galleries') Galleries
-                        //li
-                        //    a(href='/images') images
-                        li
-                            a(href='/images/all') Home
-                        li
-                            a(href='/galleries/gallery_browse') Galleries
-                        hr
-                    if loggedUser && (loggedUser.isAdmin === false)
-                        li
-                            a(href='/galleries/your_galleries') Your galleries
-                        li
-                            a(href='/galleries/gallery_add') Add Gallery
-                        li
-                            a(href='/images/image_add') Add Image
-                        hr
-                    if loggedUser && (loggedUser.isAdmin === true || isAdmin)
-                        p Admin panel
-                        li
-                            a(href='/galleries/gallery_add') Add Gallery
-                        li
-                            a(href='/images/image_add') Add Image
-                        li
-                            a(href='/users') User management
 
-                        li
-                            a(href='/stats') Stats
-                        li
-                            a(href='/users') Users
-                        li
-                            a(href='/images') images
-
-                        hr
+        div(class='row' style='width: 100%; margin: 0;')
+            div(class='col-lg-2')
+                nav.sidebar(style='padding-top: 20px')
                     if loggedUser
-                        li
-                            a(href='/users/user_logout') Logout
+                        .sb-section
+                            a.sb-link(href='/images/all')
+                                i.ti.ti-home(aria-hidden='true')
+                                | Home
+                            a.sb-link(href='/galleries/gallery_browse')
+                                i.ti.ti-layout-grid(aria-hidden='true')
+                                | Galleries
+
+                    if loggedUser && !loggedUser.isAdmin
+                        .sb-section
+                            .sb-label Yours
+                            a.sb-link(href='/galleries/your_galleries')
+                                i.ti.ti-photo(aria-hidden='true')
+                                | Your galleries
+                            a.sb-link(href='/galleries/gallery_add')
+                                i.ti.ti-folder-plus(aria-hidden='true')
+                                | Add gallery
+                            a.sb-link(href='/images/image_add')
+                                i.ti.ti-photo-plus(aria-hidden='true')
+                                | Add image
+
+                    if loggedUser && (loggedUser.isAdmin || isAdmin)
+                        .sb-section
+                            .sb-label Admin
+                            a.sb-link(href='/galleries/your_galleries')
+                                i.ti.ti-photo(aria-hidden='true')
+                                | Manage galleries
+                            a.sb-link(href='/galleries/gallery_add')
+                                i.ti.ti-folder-plus(aria-hidden='true')
+                                | Add gallery
+                            a.sb-link(href='/images/image_add')
+                                i.ti.ti-photo-plus(aria-hidden='true')
+                                | Add image
+                            a.sb-link(href='/users')
+                                i.ti.ti-users(aria-hidden='true')
+                                | User management
+                            a.sb-link(href='/stats')
+                                i.ti.ti-chart-bar(aria-hidden='true')
+                                | Statistics
+                            a.sb-link(href='/images')
+                                i.ti.ti-photo(aria-hidden='true')
+                                | Images
+                            a.sb-link(href='/api-docs')
+                                i.ti.ti-layout-grid(aria-hidden='true')
+                                | Swagger docs
+
+                    if loggedUser
+                        .sb-section
+                            a.sb-link.sb-logout(href='/users/user_logout')
+                                i.ti.ti-logout(aria-hidden='true')
+                                | Logout
                     else
-                        li
-                            a(href='/users/user_add') Create account
-                        li
-                            a(href='/users/user_login') Login
+                        .sb-section
+                            a.sb-link(href='/users/user_add')
+                                i.ti.ti-user-plus(aria-hidden='true')
+                                | Create account
+                            a.sb-link(href='/users/user_login')
+                                i.ti.ti-login(aria-hidden='true')
+                                | Login
 
-            div(class='col-lg-10' style='border-left: 1px solid #ccc; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh;')
-                div(style='padding-top: 20px')
-                    block content
+            div(class='col-lg-10' style='border-left: 1px solid #ccc; min-height: 100vh; padding: 20px;')
+                block content
 
             div(class='footer' style='padding: 20px; text-align: center; background-color: #f8f9fa; border-top: 1px solid #ccc; margin-top: auto;')
                 p &copy; 2026 Gallery

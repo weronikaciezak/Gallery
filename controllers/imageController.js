@@ -89,9 +89,9 @@ exports.postImageUpdate = asyncHandler(async (req, res, next) => {
 
     if (doc) {
         if (currentGalleryId) {
-            res.redirect(`../galleries/gallery_browse?galleryId=${currentGalleryId}`);
+            res.redirect(`../galleries/${currentGalleryId}`);
         } else {
-            res.redirect("../galleries/gallery_browse");
+            res.redirect(`../galleries/${currentGalleryId}`);
         }
     } else {
         res.send('Image update error');
@@ -105,10 +105,12 @@ exports.getImageDelete = asyncHandler(async (req, res, next) => {
     let doc = await image.findOneAndDelete(filter);
 
     if (doc) {
+        await comment.deleteMany({ image: req.query.image_id });
+
         if (currentGalleryId) {
-            res.redirect(`../galleries/gallery_browse?galleryId=${currentGalleryId}`);
+            res.redirect(`../galleries/${currentGalleryId}`);
         } else {
-            res.redirect("../galleries/gallery_browse");
+            res.redirect("../galleries/");
         }
     } else {
         res.send('Image not deleted');
@@ -130,6 +132,6 @@ exports.getImageShow = asyncHandler(async (req, res, next) => {
 
 exports.getImages = asyncHandler(async (req, res, next) => {
     res.render("discover", {
-        images: await image.find({}).populate({ path: "gallery", populate: { path: "owner" } }).exec()
+        images: await image.find({}).populate({ path: "gallery", populate: { path: "owner" } }).exec(),
     })
 });

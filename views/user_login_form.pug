@@ -2,6 +2,14 @@ extends layout
 
 block content
   h1= title
+
+  if errors && errors.length
+    div.alert.alert-danger.d-flex.gap-2.align-items-start
+      i.ti.ti-alert-circle(style='font-size: 18px; margin-top: 2px; flex-shrink: 0;' aria-hidden='true')
+      ul.mb-0.ps-0(style='list-style: none;')
+        each error in errors
+          li= error.msg ? error.msg : error
+
   form(method='POST')
     div.form-group
 
@@ -12,7 +20,4 @@ block content
       input#password.form-control(type='password', placeholder='password', name='password', autocomplete='off', required, value='')
 
     button.btn.btn-primary(type='submit') Login
-  if messages
-    ul
-      for message in messages
-        li!= message
+

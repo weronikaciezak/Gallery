@@ -35,7 +35,7 @@ const statsRouter = require('./routes/stats');
 const commentsRouter = require('./routes/comments');
 const setLoggedUser = require('./middleware/setLoggedUser');
 
-const mongoDB = "mongodb://localhost:27017/GalleryDB";
+const mongoDB = "mongodb://localhost:27017/GalleryDB" || "mongodb://mongo:27017/GalleryDB";
 async function main() {
   await mongoose.connect(mongoDB).then(() => {console.log("MongoDB Connected")});
 }

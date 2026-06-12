@@ -5,7 +5,7 @@ const gallerySchema = new Schema({
   name: { type: String, required: true },
   description: { type: String },
   owner: { type: Schema.Types.ObjectId, ref: "User", required: true }
-}, { date: true, collection: 'galleries' });
+}, { timestamps: true, collection: 'galleries' });
 
 gallerySchema.statics.findForUser = function(user) {
   const isAdmin = user && user.username === "admin";

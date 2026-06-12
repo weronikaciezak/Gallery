@@ -4,14 +4,16 @@ block content
     h1=title
 
     if errors && errors.length
-        div.alert.alert-danger
-            ul.mb-0
+        div.alert.alert-danger.d-flex.gap-2.align-items-start
+            i.ti.ti-alert-circle(style='font-size: 18px; margin-top: 2px; flex-shrink: 0;' aria-hidden='true')
+            ul.mb-0.ps-0(style='list-style: none;')
                 each error in errors
                     li= error.msg ? error.msg : error
 
     if messages && messages.length
-        div.alert.alert-success
-            ul.mb-0
+        div.alert.alert-success.d-flex.gap-2.align-items-start
+            i.ti.ti-circle-check(style='font-size: 18px; margin-top: 2px; flex-shrink: 0;' aria-hidden='true')
+            ul.mb-0.ps-0(style='list-style: none;')
                 each message in messages
                     li= message
 
@@ -26,7 +28,7 @@ block content
 
         div.form-group
             label(for='file') Select image:
-            input#file.form-control(type='file', required)
+            input#file.form-control(type='file', name='image', required)
 
         div.form-group
             label(for='gallery') Gallery:

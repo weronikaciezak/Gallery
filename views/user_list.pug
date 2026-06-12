@@ -9,6 +9,9 @@ block content
                 li!= message
 
     ul
+        if isAdmin
+            a(href='/users/user_add')
+                button.btn.btn-primary(type=' submit') Add user
         each user in userList
             div
                 li

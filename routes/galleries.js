@@ -80,51 +80,6 @@ const galleryController = require("../controllers/galleryController");
 
 /**
  * @swagger
- * /galleries/gallery_browse:
- *   post:
- *     summary: Browse galleries
- *     tags: [Galleries]
- *     security:
- *       - bearerAuth: []
- *     requestBody:
- *       required: true
- *       content:
- *         application/x-www-form-urlencoded:
- *           schema:
- *             type: object
- *             properties:
- *               gallery_id:
- *                 type: string
- *     responses:
- *       200:
- *         description: Gallery content retrieved
- *       401:
- *         description: Unauthorized
- */
-
-/**
- * @swagger
- * /galleries/gallery_update:
- *   get:
- *     summary: Get gallery update form
- *     tags: [Galleries]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: gallery_id
- *         schema:
- *           type: string
- *         required: true
- *     responses:
- *       200:
- *         description: Returns gallery update form
- *       401:
- *         description: Unauthorized
- */
-
-/**
- * @swagger
  * /galleries/gallery_update:
  *   post:
  *     summary: Update gallery
@@ -187,15 +142,38 @@ const galleryController = require("../controllers/galleryController");
  *         description: Unauthorized
  */
 
+/**
+ * @swagger
+ * /galleries/{id}:
+ *   get:
+ *     summary: Get gallery images
+ *     tags: [Galleries]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: Gallery ID
+ *     responses:
+ *       200:
+ *         description: Returns gallery images
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: Gallery not found
+ */
+
 router.get("/", galleryController.getGalleryList);
 router.get("/gallery_add", authenticate, galleryController.getGalleryAdd);
 router.post("/gallery_add", authenticate, galleryController.postGalleryAdd);
 router.get("/gallery_browse", authenticate, galleryController.getGalleryBrowse);
-router.post("/gallery_browse", authenticate, galleryController.postGalleryBrowse);
-router.get("/gallery_update", authenticate, galleryController.getGalleryUpdate);
 router.post("/gallery_update", authenticate, galleryController.postGalleryUpdate);
 router.get("/your_galleries", authenticate, galleryController.getYourGalleries);
 router.get("/gallery_delete", authenticate, galleryController.getGalleryDelete);
+router.get("/:id", authenticate, galleryController.getGallery);
 
 
 module.exports = router;

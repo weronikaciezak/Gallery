@@ -97,7 +97,7 @@ exports.postUserLogin = asyncHandler(async (req, res) => {
     if (!foundUser) {
         return res.render("user_login_form", {
             title: "Login",
-            messages: ["No user found!"]
+            errors: ["No user found!"]
         });
     }
 
@@ -106,7 +106,7 @@ exports.postUserLogin = asyncHandler(async (req, res) => {
     if (!passwordMatch) {
         return res.render("user_login_form", {
             title: "Login",
-            messages: ["Bad password!"]
+            errors: ["Bad password!"]
         });
     }
 
@@ -122,7 +122,7 @@ exports.postUserLogin = asyncHandler(async (req, res) => {
 exports.getUserLogout = asyncHandler(async (req, res) => {
 
     res.clearCookie('mytoken');
-    res.render('index', { title: "Express", loggedUser: req.loggedUser });
+    res.render('user_logout_form', { title: "Gallery", loggedUser: req.loggedUser });
 });
 
 exports.getUserDelete = asyncHandler(async (req, res) => {

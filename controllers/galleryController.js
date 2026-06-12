@@ -1,6 +1,7 @@
 const gallery = require("../models/gallery");
 const user = require("../models/user");
 const image = require("../models/image");
+const comment = require("../models/comment");
 
 const asyncHandler = require("express-async-handler");
 const { body, validationResult } = require("express-validator");
@@ -56,55 +57,21 @@ exports.postGalleryAdd = [
 ];
 
 exports.getGalleryBrowse = asyncHandler(async (req, res) => {
-    const selectedGalleryId = req.query.galleryId || req.params.id;
-    const allGalleries = await gallery.find({}).exec();
-    let selectedGallery;
-    if (selectedGalleryId) {
-        selectedGallery = await gallery.findById(selectedGalleryId).exec();
-    } else {
-        selectedGallery = await gallery.findOne({}).sort({ createdAt: -1 }).exec();
-    }
+    const allGalleries = await gallery.find({}).populate("owner").exec();
 
-    let images = [];
-    if (selectedGallery) {
-        images = await image.find({ gallery: selectedGallery._id }).populate({ path: "gallery", populate: { path: "owner" } }).exec();
-    }
+    await Promise.all(allGalleries.map(gal =>
+        image.find({ gallery: gal._id })
+            .sort({ createdAt: -1 })
+            .exec()
+            .then(images => { gal.images = images; })
+    ));
 
-    res.render("gallery_browse", {
+    res.render("get_galleries", {
         galleries: allGalleries,
-        selectedGallery: selectedGallery,
-        images: images,
-
+        yourGalleries: false
     });
 });
 
-exports.postGalleryBrowse = asyncHandler(async (req, res) => {
-    const errors = validationResult(req);
-    const galleryId = req.params.id || req.query.galleryId;
-
-    const [allGalleries, selectedGallery, images] = await Promise.all([
-        gallery.findForUser(req.user),
-        gallery.findById(galleryId).populate("owner").populate('gallery').exec(),
-        image.find({ gallery: galleryId }).exec()
-    ]);
-
-    res.render("gallery_browse", {
-        messages: errors.isEmpty() ? [] : errors.array(),
-        images: images,
-        selectedGallery: selectedGallery,
-        galleries: allGalleries
-    });
-});
-
-exports.getGalleryUpdate = asyncHandler(async (req, res) => {
-    const galleryObj = await gallery.findById(req.query.gallery_id);
-
-    res.render("gallery_update", {
-        title: "Update gallery",
-        messages: [],
-        gallery: galleryObj
-    })
-});
 
 exports.postGalleryUpdate = asyncHandler(async (req, res) => {
     const filter = { _id: req.query.gallery_id };
@@ -118,21 +85,35 @@ exports.postGalleryUpdate = asyncHandler(async (req, res) => {
     if(doc) {
         res.redirect("../galleries/your_galleries");
     } else {
-        res.render("gallery_update", {
-            messages: ["Gallery update error"],
-        })
+        res.render("get_galleries", {
+            messages:  ["Gallery delete error."]
+        });
     }
 })
 
 exports.getYourGalleries = asyncHandler(async (req, res) => {
-    res.render("your_galleries", {
-        galleries: await gallery.findForUser(req.user)
+    const userGalleries = await gallery.findForUser(req.user);
+
+    await Promise.all(userGalleries.map(gal =>
+        image.find({ gallery: gal._id })
+            .sort({ createdAt: -1 })
+            .exec()
+            .then(images => { gal.images = images; })
+    ));
+
+    res.render("get_galleries", {
+        galleries: userGalleries,
+        yourGalleries: true
     })
 });
 
 exports.getGalleryDelete = asyncHandler(async (req, res) => {
     const galleryId = req.query.gallery_id;
 
+    const galleryImages = await image.find({ gallery: galleryId }).select("_id").exec();
+    const imageIds = galleryImages.map(img => img._id);
+
+    await comment.deleteMany({ image: { $in: imageIds } });
     await image.deleteMany({ gallery: galleryId });
 
     const deletedGallery = await gallery.findByIdAndDelete(galleryId);
@@ -140,8 +121,23 @@ exports.getGalleryDelete = asyncHandler(async (req, res) => {
     if (deletedGallery) {
         res.redirect("../galleries/your_galleries");
     } else {
-        res.render("your_galleries", {
-            messages:  ["Gallery delete error."]
+        res.render("get_galleries", {
+            messages: ["Gallery delete error."]
         });
     }
-})
+});
+
+exports.getGallery = asyncHandler(async (req, res) => {
+    const galleryId = req.params.id;
+
+    const galleryObj = await gallery.findById(galleryId).populate("owner").exec();
+    if (!galleryObj) {
+        return res.status(404).send("Gallery not found");
+    }
+
+    res.render("images_show", {
+        title: galleryObj.name,
+        galleries: await gallery.findForUser(req.user),
+        images: await image.find({ gallery: galleryId }).populate("gallery").exec()
+    })
+});

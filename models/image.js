@@ -7,7 +7,7 @@ const ImageSchema = new Schema ({
     description: { type: String, maxlength: 200 },
     path: { type: String, maxLength: 255 },
     gallery: { type: Schema.Types.ObjectId, ref: "Gallery", required: true }
-}, { collection: 'images' });
+}, { timestamps: true, collection: 'images' });
 
 ImageSchema.statics.findForGallery = function(galleryId) {
     return this.find({ gallery: galleryId }).exec();

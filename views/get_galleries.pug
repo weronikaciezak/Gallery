@@ -1,0 +1,147 @@
+extends layout
+
+block content
+    style.
+
+        .gallery-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .gallery-mosaic {
+            display: flex;
+            gap: 3px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #e8e8e8;
+            aspect-ratio: 1 / 0.75;
+        }
+
+        .mosaic-left {
+            flex: 2;
+            overflow: hidden;
+        }
+
+        .mosaic-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .mosaic-top,
+        .mosaic-bottom {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .mosaic-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mosaic-empty {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            font-size: 1.4rem;
+            color: #555;
+        }
+        .gallery-card-container {
+            position: relative;
+        }
+        .gallery-card-container:hover .btn-edit-gallery {
+            display: block !important;
+        }
+        .btn-edit-gallery {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            display: none;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .btn-edit-gallery:hover {
+            background-color: #f1f1f1;
+            transform: scale(1.1);
+        }
+
+    if yourGalleries === true
+        h2= "Your Galleries"
+
+    if messages
+        ul
+            for message in messages
+                li!= message
+
+    div(style='display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;')
+        each gallery in galleries
+            div.gallery-card-container(style='position: relative;')
+                a.gallery-card(href=`/galleries/${gallery._id}`)
+                    .gallery-mosaic
+                        if gallery.images && gallery.images.length > 0
+                            .mosaic-left
+                                img.mosaic-img(src=gallery.images[0].path alt=gallery.name)
+                            .mosaic-right
+                                if gallery.images.length > 1
+                                    .mosaic-top
+                                        img.mosaic-img(src=gallery.images[1].path alt=gallery.name)
+                                if gallery.images.length > 2
+                                    .mosaic-bottom
+                                        img.mosaic-img(src=gallery.images[2].path alt=gallery.name)
+                        else
+                            .mosaic-empty
+                                div(style='display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;')
+                                    i.ti.ti-photo-off(aria-hidden='true')
+                                    p no images
+                    .gallery-info.mt-2
+                        div.d-flex.flex-row.align-items-flex-end.justify-content-between
+                            h6.gallery-name.fw-bold.mb-0 #{gallery.name}
+                            p.gallery-count.text-muted.mb-0 #{gallery.images ? gallery.images.length : 0} #{gallery.images && gallery.images.length === 1 ? 'image' : 'images'}
+
+                        if gallery.description
+                            p.gallery-desc.text-muted.mb-0 #{gallery.description}
+
+                if yourGalleries === true
+                    button.btn-edit-gallery(type='button', data-bs-toggle='modal', data-bs-target=`#editGalleryModal${gallery._id}`)
+                        | ✏️
+
+                div.modal.fade(id=`editGalleryModal${gallery._id}`, tabindex='-1')
+                    div.modal-dialog.modal-dialog-centered
+                        div.modal-content
+                            div.modal-header
+                                h5.modal-title Update Gallery
+                                button.btn-close(type='button', data-bs-dismiss='modal')
+                            div.modal-body
+                                form(method='POST', action=`/galleries/gallery_update?gallery_id=${gallery._id}`)
+                                    div.mb-3
+                                        label.form-label Name:
+                                        input.form-control(type='text', name='name', value=gallery.name, required)
+                                    div.mb-3
+                                        label.form-label Description:
+                                        textarea.form-control(name='description')= gallery.description
+
+                                    div.mb-3
+                                        a.btn.bg-danger(href=`/galleries/gallery_delete?gallery_id=${gallery._id}`) Delete gallery
+
+                                    div.modal-footer
+                                        button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel
+                                        button.btn.btn-primary(type='submit') Save
+
+        else
+            p You have no galleries yet.
