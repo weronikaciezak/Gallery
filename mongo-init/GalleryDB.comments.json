@@ -1,0 +1,12 @@
+[{
+  "_id": {
+    "$oid": "6a2c60ccb492492704c39861"
+  },
+  "content": "cute!",
+  "author": "user",
+  "image": "6a2c5aff73ad5145e7a76cde",
+  "createdAt": {
+    "$date": "2026-06-12T19:41:00.014Z"
+  },
+  "__v": 0
+}]

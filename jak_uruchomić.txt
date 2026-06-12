@@ -1,0 +1,23 @@
+uruchomienie bazy danych:
+uruchomić aplikację docker desktop
+w terminalu przejść do katalogu gallery, tam gdzie jest plik docker-compose.yml
+uruchomić komendę:
+docker compose up -d --build (albo docker-compose up -d --build)
+po wyłaczniu żeby usunąć kontenery i obrazy:
+docker compose down --rmi all -v
+
+uruchomienie aplikacji:
+node ./bin/www
+
+konto uzytkownika:
+login: user
+hasło: useruser
+
+konto admina:
+login: admin
+hasło: adminadmin
+
+konto admina ma ścieżkę do dokumentacji swaggera
+
+
+

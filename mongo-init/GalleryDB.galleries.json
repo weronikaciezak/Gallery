@@ -1,0 +1,68 @@
+[{
+  "_id": {
+    "$oid": "6a2c5a8673ad5145e7a76cd5"
+  },
+  "name": "Cats",
+  "description": "funky cats",
+  "owner": {
+    "$oid": "6a2c5a7373ad5145e7a76cd4"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:14:14.318Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:14:14.318Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5aa173ad5145e7a76cd6"
+  },
+  "name": "Dogs",
+  "description": "awesome dogs",
+  "owner": {
+    "$oid": "6a2c5a7373ad5145e7a76cd4"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:14:41.009Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:14:41.009Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5aa973ad5145e7a76cd7"
+  },
+  "name": "Otters",
+  "description": "cute otters",
+  "owner": {
+    "$oid": "6a2c5a7373ad5145e7a76cd4"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:14:49.708Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:14:49.708Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c67b6c600a4ace2d89a72"
+  },
+  "name": "Frogs",
+  "description": "little frogs",
+  "owner": {
+    "$oid": "6a2c5a7373ad5145e7a76cd4"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T20:10:30.604Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T20:10:30.604Z"
+  },
+  "__v": 0
+}]

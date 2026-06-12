@@ -1,0 +1,288 @@
+[{
+  "_id": {
+    "$oid": "6a2c5abf73ad5145e7a76cd8"
+  },
+  "name": "Otter",
+  "description": "1",
+  "path": "/images/otter1.jpg",
+  "gallery": {
+    "$oid": "6a2c5aa973ad5145e7a76cd7"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:15:11.331Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:15:11.331Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5ac773ad5145e7a76cd9"
+  },
+  "name": "Otter",
+  "description": "2",
+  "path": "/images/otter2.jpg",
+  "gallery": {
+    "$oid": "6a2c5aa973ad5145e7a76cd7"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:15:19.466Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:15:19.466Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5ad173ad5145e7a76cda"
+  },
+  "name": "Otter",
+  "description": "3",
+  "path": "/images/otter3.webp",
+  "gallery": {
+    "$oid": "6a2c5aa973ad5145e7a76cd7"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:15:29.550Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:15:29.550Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5ad873ad5145e7a76cdb"
+  },
+  "name": "Otter",
+  "description": "4",
+  "path": "/images/otter4.jpg",
+  "gallery": {
+    "$oid": "6a2c5aa973ad5145e7a76cd7"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:15:36.497Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:15:36.497Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5ae373ad5145e7a76cdc"
+  },
+  "name": "Cat",
+  "description": "1",
+  "path": "/images/cats1.webp",
+  "gallery": {
+    "$oid": "6a2c5a8673ad5145e7a76cd5"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:15:47.936Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:15:47.936Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5af773ad5145e7a76cdd"
+  },
+  "name": "Cat",
+  "description": "2",
+  "path": "/images/cats2.avif",
+  "gallery": {
+    "$oid": "6a2c5a8673ad5145e7a76cd5"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:16:07.375Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:16:07.375Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5aff73ad5145e7a76cde"
+  },
+  "name": "Cat",
+  "description": "3",
+  "path": "/images/cats3.webp",
+  "gallery": {
+    "$oid": "6a2c5a8673ad5145e7a76cd5"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:16:15.787Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:16:15.787Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5b0773ad5145e7a76cdf"
+  },
+  "name": "Cat",
+  "description": "4",
+  "path": "/images/cats4.webp",
+  "gallery": {
+    "$oid": "6a2c5a8673ad5145e7a76cd5"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:16:23.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:16:23.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5b3773ad5145e7a76ce0"
+  },
+  "name": "Dog",
+  "description": "1",
+  "path": "/images/dog4.jpg",
+  "gallery": {
+    "$oid": "6a2c5aa173ad5145e7a76cd6"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:17:11.323Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:17:11.323Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5b4b73ad5145e7a76ce1"
+  },
+  "name": "Dog",
+  "description": "2",
+  "path": "/images/dog3.avif",
+  "gallery": {
+    "$oid": "6a2c5aa173ad5145e7a76cd6"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:17:31.325Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:17:31.325Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5b5673ad5145e7a76ce2"
+  },
+  "name": "Dog",
+  "description": "3",
+  "path": "/images/dog2.webp",
+  "gallery": {
+    "$oid": "6a2c5aa173ad5145e7a76cd6"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:17:42.009Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:17:42.009Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5b6073ad5145e7a76ce3"
+  },
+  "name": "Dog",
+  "description": "4",
+  "path": "/images/dog1.avif",
+  "gallery": {
+    "$oid": "6a2c5aa173ad5145e7a76cd6"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T19:17:52.175Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:17:52.175Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c67cac600a4ace2d89a73"
+  },
+  "name": "Frog",
+  "description": "1",
+  "path": "/images/frog1.jpg",
+  "gallery": {
+    "$oid": "6a2c67b6c600a4ace2d89a72"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T20:10:50.063Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T20:10:50.063Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c67d1c600a4ace2d89a74"
+  },
+  "name": "Frog",
+  "description": "2",
+  "path": "/images/frog2.jpg",
+  "gallery": {
+    "$oid": "6a2c67b6c600a4ace2d89a72"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T20:10:57.935Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T20:10:57.935Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c67dac600a4ace2d89a75"
+  },
+  "name": "Frog",
+  "description": "3",
+  "path": "/images/frog3.jpeg",
+  "gallery": {
+    "$oid": "6a2c67b6c600a4ace2d89a72"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T20:11:06.842Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T20:11:06.842Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c67e4c600a4ace2d89a76"
+  },
+  "name": "Frog",
+  "description": "4",
+  "path": "/images/frog4.jpg",
+  "gallery": {
+    "$oid": "6a2c67b6c600a4ace2d89a72"
+  },
+  "createdAt": {
+    "$date": "2026-06-12T20:11:16.296Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T20:11:16.296Z"
+  },
+  "__v": 0
+}]

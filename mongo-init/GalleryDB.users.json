@@ -1,0 +1,32 @@
+[{
+  "_id": {
+    "$oid": "6a2c5a6473ad5145e7a76cd3"
+  },
+  "first_name": "admin",
+  "last_name": "adminowski",
+  "username": "admin",
+  "password": "$2b$10$JVce7sPJ8rui/bSdMy6Lyenbi0HaWMdbacVGaZlfeB/JLhHsWpfOO",
+  "createdAt": {
+    "$date": "2026-06-12T19:13:40.103Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:13:40.103Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a2c5a7373ad5145e7a76cd4"
+  },
+  "first_name": "user",
+  "last_name": "userowski",
+  "username": "user",
+  "password": "$2b$10$mPdNgsxjyCseJy6hBJJ0wOnAxlZqKR65iDa2Jz0RIDM5BhA7CXYTO",
+  "createdAt": {
+    "$date": "2026-06-12T19:13:55.568Z"
+  },
+  "updatedAt": {
+    "$date": "2026-06-12T19:13:55.568Z"
+  },
+  "__v": 0
+}]
