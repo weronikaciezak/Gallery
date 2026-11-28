@@ -2,15 +2,19 @@ extends layout
 
 block content
     if images && images.length > 0
-        div(style='column-count: 4; column-gap: 10px; width: 100%;')
-            each image in images
-                div.image-card(style='display: inline-block; width: 100%; margin-bottom: 10px; background: #f8f9fa; border-radius: 5px; overflow: hidden; break-inside: avoid; position: relative;')
-                    a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
+        - const cols = [[], [], [], []]
+        each image, index in images
+            - cols[index % 4].push(image)
 
-                        img.gallery-img(src=image.path alt=image.path style='display: block; width: 100%; height: auto; object-fit: cover;')
-
-                        div.image-overlay
-                            h3.overlay-title #{image.name}
-                            p.overlay-desc #{image.description}
+        div.gallery-grid(style='display: flex; gap: 10px; align-items: flex-start; width: 100%;')
+            each col in cols
+                div.gallery-col(style='flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;')
+                    each image in col
+                        div.image-card(style='width: 100%; background: #f8f9fa; border-radius: 5px; overflow: hidden; position: relative;')
+                            a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
+                                img.gallery-img(src=image.path alt=image.name style='display: block; width: 100%; height: auto;')
+                                div.image-overlay
+                                    h3.overlay-title #{image.name}
+                                    p.overlay-desc #{image.description}
     else
         p No images yet.

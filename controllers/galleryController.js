@@ -138,6 +138,6 @@ exports.getGallery = asyncHandler(async (req, res) => {
     res.render("images_show", {
         title: galleryObj.name,
         galleries: await gallery.findForUser(req.user),
-        images: await image.find({ gallery: galleryId }).populate("gallery").exec()
+        images: await image.find({ gallery: galleryId }).sort({ updatedAt: -1 }).populate("gallery").exec()
     })
 });

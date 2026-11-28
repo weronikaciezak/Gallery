@@ -132,6 +132,6 @@ exports.getImageShow = asyncHandler(async (req, res, next) => {
 
 exports.getImages = asyncHandler(async (req, res, next) => {
     res.render("discover", {
-        images: await image.find({}).populate({ path: "gallery", populate: { path: "owner" } }).exec(),
+        images: await image.find({}).sort({ updatedAt: -1 }).populate({ path: "gallery", populate: { path: "owner" } }).exec(),
     })
 });

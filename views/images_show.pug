@@ -2,51 +2,55 @@ extends layout
 
 block content
     if images && images.length > 0
-        div(style='column-count: 4; column-gap: 10px; width: 100%;')
-            each image in images
-                div.image-card(style='display: inline-block; width: 100%; margin-bottom: 10px; background: #f8f9fa; border-radius: 5px; overflow: hidden; break-inside: avoid; position: relative;')
-                    a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
+        - const cols = [[], [], [], []]
+        each image, index in images
+            - cols[index % 4].push(image)
 
-                        img.gallery-img(src=image.path alt=image.path style='display: block; width: 100%; height: auto; object-fit: cover;')
+        div.gallery-grid(style='display: flex; gap: 10px; align-items: flex-start; width: 100%;')
+            each col in cols
+                div.gallery-col(style='flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;')
+                    each image in col
+                        div.image-card(style='width: 100%; background: #f8f9fa; border-radius: 5px; overflow: hidden; position: relative;')
+                            a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
+                                img.gallery-img(src=image.path alt=image.name style='display: block; width: 100%; height: auto;')
+                                div.image-overlay
+                                    h3.overlay-title #{image.name}
+                                    p.overlay-desc #{image.description}
 
-                        div.image-overlay
-                            h3.overlay-title #{image.name}
-                            p.overlay-desc #{image.description}
+                            if loggedUser && (loggedUser.isAdmin || (String(image.gallery.owner._id) === String(loggedUser._id)))
+                                button.btn-edit-image(type='button', data-bs-toggle='modal', data-bs-target=`#editModal${image._id}`, style='position:absolute; top:10px; right:10px; width:35px; height:35px; padding:0; display:none; background:#007bff; color:white; border:none; border-radius:4px; font-size:18px; cursor:pointer; z-index: 10;')
+                                    | ✏️
 
-                    if loggedUser && (loggedUser.isAdmin || (String(image.gallery.owner._id) === String(loggedUser._id)))
-                        button.btn-edit-image(type='button', data-bs-toggle='modal', data-bs-target=`#editModal${image._id}`, style='position:absolute; top:10px; right:10px; width:35px; height:35px; padding:0; display:none; background:#007bff; color:white; border:none; border-radius:4px; font-size:18px; cursor:pointer; z-index: 10;')
-                            | ✏️
+                        div.modal.fade(id=`editModal${image._id}`, tabindex='-1')
+                            div.modal-dialog.modal-dialog-centered
+                                div.modal-content
+                                    div.modal-header
+                                        h5.modal-title Update Image
+                                        button.btn-close(type='button', data-bs-dismiss='modal')
+                                    div.modal-body
+                                        form(method='POST', action=`/images/image_update?image_id=${image._id}&current_gallery_id=${image.gallery._id}`)
+                                            div.mb-3
+                                                label.form-label Name:
+                                                input.form-control(type='text', name='name', value=image.name, required)
+                                            div.mb-3
+                                                label.form-label Description:
+                                                textarea.form-control(name='description')= image.description
+                                            div.mb-3
+                                                label.form-label(for='gallery') Gallery:
+                                                select.form-control(name='gallery_id' id='gallery')
+                                                    if galleries && galleries.length > 0
+                                                        each g in galleries
+                                                            - const isSelected = (image.gallery && image.gallery._id && String(image.gallery._id) === String(g._id))
+                                                            option(value=g._id, selected=isSelected)= g.name
+                                                    else
+                                                        option(value='') -- no galleries --
 
-                div.modal.fade(id=`editModal${image._id}`, tabindex='-1')
-                    div.modal-dialog.modal-dialog-centered
-                        div.modal-content
-                            div.modal-header
-                                h5.modal-title Update Image
-                                button.btn-close(type='button', data-bs-dismiss='modal')
-                            div.modal-body
-                                form(method='POST', action=`/images/image_update?image_id=${image._id}&current_gallery_id=${image.gallery._id}`)
-                                    div.mb-3
-                                        label.form-label Name:
-                                        input.form-control(type='text', name='name', value=image.name, required)
-                                    div.mb-3
-                                        label.form-label Description:
-                                        textarea.form-control(name='description')= image.description
-                                    div.mb-3
-                                        label.form-label(for='gallery') Gallery:
-                                        select.form-control(name='gallery_id' id='gallery')
-                                            if galleries && galleries.length > 0
-                                                each g in galleries
-                                                    - const isSelected = (image.gallery && image.gallery._id && String(image.gallery._id) === String(g._id))
-                                                    option(value=g._id, selected=isSelected)= g.name
-                                            else
-                                                option(value='') -- no galleries --
+                                            div.mb-3
+                                                a.btn.bg-danger(href=`/images/image_delete?image_id=${image._id}&current_gallery_id=${image.gallery._id}`) Delete image
 
-                                    div.mb-3
-                                        a.btn.bg-danger(href=`/images/image_delete?image_id=${image._id}&current_gallery_id=${image.gallery._id}`) Delete image
-
-                                    div.modal-footer
-                                        button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel
-                                        button.btn.btn-primary(type='submit') Save
+                                            div.modal-footer
+                                                button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel
+                                                button.btn.btn-primary(type='submit') Save
     else
         p No images yet.
 
