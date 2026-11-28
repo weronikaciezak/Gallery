@@ -20,11 +20,11 @@ block content
     form(action="/images/image_add", method='POST', enctype="multipart/form-data")
         div.form-group
             label(for='name') Image name:
-            input#name.form-control(type='text', placeholder='min. 2 litery', name='name', required, value=(image && image.name ? image.name : ''))
+            input#name.form-control(type='text', placeholder='min. 2 letters', name='name', required, value=(image && image.name ? image.name : ''))
 
         div.form-group
             label(for='description') Description:
-            input#description.form-control(type='text', placeholder='min. 2 litery', name='description', value=(image && image.description ? image.description : ''))
+            input#description.form-control(type='text', placeholder='min. 2 letters', name='description', value=(image && image.description ? image.description : ''))
 
         div.form-group
             label(for='file') Select image:
@@ -38,4 +38,4 @@ block content
                     - var galleryId = image && image.gallery ? (image.gallery._id ? String(image.gallery._id) : String(image.gallery)) : ''
                     option(value=gallery._id, selected=(String(gallery._id) === galleryId))= gallery.name
 
-        button.btn.btn-primary(type='submit') Upload
+    button.btn.btn-primary(type='submit') Upload

@@ -16,25 +16,22 @@ block content
                     li= message
 
     form(method='POST')
-        //div.form-group
-        //    label(for='file') Select profile picture:
-        //    input#file.form-control(type='file', name='image', required)
 
         div.form-group
             label(for='first_name') First Name:
-            input#first_name.form-control(type='text', placeholder='min. 2 litery', name='first_name', required, value=(user && user.first_name ? user.first_name : ''))
+            input#first_name.form-control(type='text', placeholder='min. 2 letters', name='first_name', required, value=(user && user.first_name ? user.first_name : ''))
 
         div.form-group
             label(for='last_name') Last Name:
-            input#last_name.form-control(type='text', placeholder='min. 2 litery', name='last_name', required, value=(user && user.last_name ? user.last_name : ''))
+            input#last_name.form-control(type='text', placeholder='min. 2 letters', name='last_name', required, value=(user && user.last_name ? user.last_name : ''))
 
         div.form-group
             label(for='username') Username:
-            input#username.form-control(type='text', placeholder='min. 3 litery', name='username', required, value=(user && user.username ? user.username : ''))
+            input#username.form-control(type='text', placeholder='min. 3 letters', name='username', required, value=(user && user.username ? user.username : ''))
 
         div.form-group
             label(for='password') Password:
-            input#password.form-control(type='password', minlength='8', placeholder='min. 8 znakow', name='password', autocomplete='off', required, value='')
+            input#password.form-control(type='password', minlength='8', placeholder='min. 8 characters', name='password', autocomplete='off', required, value='')
 
         button.btn.btn-primary(type='submit') Submit
 
