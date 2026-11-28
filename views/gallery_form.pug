@@ -34,4 +34,4 @@ block content
 						- var ownerId = gallery && gallery.owner ? (gallery.owner._id ? String(gallery.owner._id) : String(gallery.owner)) : ''
 						option(value=user._id, selected=(String(user._id) === ownerId))= user.first_name + ' ' + user.last_name
 
-		button.btn.btn-primary(type='submit') Submit
+		button.btn.btn-primary.mt-3(type='submit') Submit
