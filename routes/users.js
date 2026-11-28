@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 
 const userController = require('../controllers/userController');
+const authenticate = require('../middleware/authenticate');
+const requireAdmin = require('../middleware/requireAdmin');
 
 /**
  * @swagger
@@ -137,26 +139,29 @@ router.get('/user_logout', userController.getUserLogout);
 /**
  * @swagger
  * /users/user_delete:
- *   get:
+ *   post:
  *     summary: Delete user
  *     tags: [Users]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: user_id
- *         schema:
- *           type: string
- *         required: true
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - user_id
+ *             properties:
+ *               user_id:
+ *                 type: string
  *     responses:
- *       200:
- *         description: User deleted successfully
- *       401:
- *         description: Unauthorized
+ *       302:
+ *         description: Redirects to the user list after deletion
+ *       403:
+ *         description: Forbidden
  *       404:
  *         description: User not found
  */
 
-router.get('/user_delete', userController.getUserDelete);
+router.post('/user_delete', authenticate, requireAdmin, userController.postUserDelete);
 
 module.exports = router;
