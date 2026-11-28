@@ -124,22 +124,31 @@ const galleryController = require("../controllers/galleryController");
 /**
  * @swagger
  * /galleries/gallery_delete:
- *   get:
+ *   post:
  *     summary: Delete gallery
  *     tags: [Galleries]
  *     security:
  *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: gallery_id
- *         schema:
- *           type: string
- *         required: true
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - gallery_id
+ *             properties:
+ *               gallery_id:
+ *                 type: string
  *     responses:
- *       200:
- *         description: Gallery deleted successfully
+ *       302:
+ *         description: Redirects to the user's galleries after deletion
  *       401:
  *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Gallery not found
  */
 
 /**
@@ -172,7 +181,7 @@ router.post("/gallery_add", authenticate, galleryController.postGalleryAdd);
 router.get("/gallery_browse", authenticate, galleryController.getGalleryBrowse);
 router.post("/gallery_update", authenticate, galleryController.postGalleryUpdate);
 router.get("/your_galleries", authenticate, galleryController.getYourGalleries);
-router.get("/gallery_delete", authenticate, galleryController.getGalleryDelete);
+router.post("/gallery_delete", authenticate, galleryController.postGalleryDelete);
 router.get("/:id", authenticate, galleryController.getGallery);
 
 

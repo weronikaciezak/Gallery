@@ -128,7 +128,8 @@ block content
                                 h5.modal-title Update Gallery
                                 button.btn-close(type='button', data-bs-dismiss='modal')
                             div.modal-body
-                                form(method='POST', action=`/galleries/gallery_update?gallery_id=${gallery._id}`)
+                                form(method='POST', action='/galleries/gallery_update')
+                                    input(type='hidden', name='gallery_id', value=gallery._id)
                                     div.mb-3
                                         label.form-label Name:
                                         input.form-control(type='text', name='name', value=gallery.name, required)
@@ -137,7 +138,7 @@ block content
                                         textarea.form-control(name='description')= gallery.description
 
                                     div.mb-3
-                                        a.btn.bg-danger(href=`/galleries/gallery_delete?gallery_id=${gallery._id}`) Delete gallery
+                                        button.btn.bg-danger(type='submit', formaction='/galleries/gallery_delete', formmethod='POST') Delete gallery
 
                                     div.modal-footer
                                         button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel

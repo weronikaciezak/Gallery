@@ -110,6 +110,10 @@ router.post("/image_add", authenticate, upload.single('image') , imageController
  *         description: Image updated successfully
  *       401:
  *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Image or target gallery not found
  */
 
 router.post("/image_update", authenticate, imageController.postImageUpdate)
@@ -117,25 +121,34 @@ router.post("/image_update", authenticate, imageController.postImageUpdate)
 /**
  * @swagger
  * /images/image_delete:
- *   get:
+ *   post:
  *     summary: Delete image
  *     tags: [Images]
  *     security:
  *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: image_id
- *         schema:
- *           type: string
- *         required: true
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - image_id
+ *             properties:
+ *               image_id:
+ *                 type: string
  *     responses:
- *       200:
- *         description: Image deleted successfully
+ *       302:
+ *         description: Redirects to the image's gallery after deletion
  *       401:
  *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Image not found
  */
 
-router.get("/image_delete", authenticate, imageController.getImageDelete)
+router.post("/image_delete", authenticate, imageController.postImageDelete)
 
 /**
  * @swagger

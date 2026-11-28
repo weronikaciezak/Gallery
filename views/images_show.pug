@@ -28,7 +28,8 @@ block content
                                         h5.modal-title Update Image
                                         button.btn-close(type='button', data-bs-dismiss='modal')
                                     div.modal-body
-                                        form(method='POST', action=`/images/image_update?image_id=${image._id}&current_gallery_id=${image.gallery._id}`)
+                                        form(method='POST', action='/images/image_update')
+                                            input(type='hidden', name='image_id', value=image._id)
                                             div.mb-3
                                                 label.form-label Name:
                                                 input.form-control(type='text', name='name', value=image.name, required)
@@ -46,11 +47,10 @@ block content
                                                         option(value='') -- no galleries --
 
                                             div.mb-3
-                                                a.btn.bg-danger(href=`/images/image_delete?image_id=${image._id}&current_gallery_id=${image.gallery._id}`) Delete image
+                                                button.btn.bg-danger(type='submit', formaction='/images/image_delete', formmethod='POST') Delete image
 
                                             div.modal-footer
                                                 button.btn.btn-secondary(type='button', data-bs-dismiss='modal') Cancel
                                                 button.btn.btn-primary(type='submit') Save
     else
         p No images yet.
-

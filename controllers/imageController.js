@@ -8,6 +8,9 @@ const user = require("../models/user");
 const image = require("../models/image");
 const comment = require("../models/comment");
 
+const isValidId = id => typeof id === "string" && /^[a-f\d]{24}$/i.test(id);
+const isAdmin = req => req.user.username === "admin";
+
 exports.getImageList = asyncHandler(async (req, res, next) => {
     const allImages = await image.find({}).exec();
     res.render("image_list", { title: "List fo all images:", image_list: allImages });
@@ -45,6 +48,10 @@ exports.postImageAdd = [
             });
         }
 
+        if (!isValidId(req.body.gallery)) {
+            return res.status(400).send("Invalid gallery.");
+        }
+
         try {
             if (!req.file) {
                 return res.render("image_add_form", {
@@ -52,6 +59,14 @@ exports.postImageAdd = [
                     errors: ["Choose file."],
                     galleries: await gallery.findForUser(req.user)
                 });
+            }
+
+            const targetGallery = await gallery.findById(req.body.gallery).select("owner").exec();
+            if (!targetGallery) {
+                return res.status(404).send("Gallery not found.");
+            }
+            if (!isAdmin(req) && String(targetGallery.owner) !== String(req.user._id)) {
+                return res.sendStatus(403);
             }
 
             const newImage = new image({
@@ -76,44 +91,71 @@ exports.postImageAdd = [
 ];
 
 exports.postImageUpdate = asyncHandler(async (req, res, next) => {
-   const filter = { _id: req.query.image_id };
-   const currentGalleryId = req.query.current_gallery_id;
+   const imageId = req.body.image_id;
+   if (!isValidId(imageId)) {
+       return res.sendStatus(404);
+   }
+
+   const imageObj = await image.findById(imageId).populate("gallery").exec();
+   if (!imageObj || !imageObj.gallery) {
+       return res.sendStatus(404);
+   }
+   if (!isAdmin(req) && String(imageObj.gallery.owner) !== String(req.user._id)) {
+       return res.sendStatus(403);
+   }
+
+   const targetGalleryId = req.body.gallery_id;
+   if (!isValidId(targetGalleryId)) {
+       return res.status(400).send("Invalid gallery.");
+   }
+   const targetGallery = await gallery.findById(targetGalleryId).select("owner").exec();
+   if (!targetGallery) {
+       return res.sendStatus(404);
+   }
+   if (!isAdmin(req) && String(targetGallery.owner) !== String(req.user._id)) {
+       return res.sendStatus(403);
+   }
 
    const update = {
        name: req.body.name,
        description: req.body.description,
-       gallery: req.body.gallery_id,
+       gallery: targetGalleryId,
    }
 
-   let doc = await image.findOneAndUpdate(filter, update);
+   const filter = { _id: imageId, gallery: imageObj.gallery._id };
+   const doc = await image.findOneAndUpdate(filter, update, { runValidators: true });
 
     if (doc) {
-        if (currentGalleryId) {
-            res.redirect(`../galleries/${currentGalleryId}`);
-        } else {
-            res.redirect(`../galleries/${currentGalleryId}`);
-        }
+        res.redirect(`../galleries/${targetGalleryId}`);
     } else {
-        res.send('Image update error');
+        res.sendStatus(404);
     }
 });
 
-exports.getImageDelete = asyncHandler(async (req, res, next) => {
-    const filter = { _id: req.query.image_id };
-    const currentGalleryId = req.query.current_gallery_id;
+exports.postImageDelete = asyncHandler(async (req, res, next) => {
+    const imageId = req.body.image_id;
+    if (!isValidId(imageId)) {
+        return res.sendStatus(404);
+    }
 
-    let doc = await image.findOneAndDelete(filter);
+    const imageObj = await image.findById(imageId).populate("gallery").exec();
+    if (!imageObj || !imageObj.gallery) {
+        return res.sendStatus(404);
+    }
+    if (!isAdmin(req) && String(imageObj.gallery.owner) !== String(req.user._id)) {
+        return res.sendStatus(403);
+    }
+
+    const doc = await image.findOneAndDelete({
+        _id: imageId,
+        gallery: imageObj.gallery._id
+    });
 
     if (doc) {
-        await comment.deleteMany({ image: req.query.image_id });
-
-        if (currentGalleryId) {
-            res.redirect(`../galleries/${currentGalleryId}`);
-        } else {
-            res.redirect("../galleries/");
-        }
+        await comment.deleteMany({ image: imageId });
+        res.redirect(`../galleries/${imageObj.gallery._id}`);
     } else {
-        res.send('Image not deleted');
+        res.sendStatus(404);
     }
 });
 
