@@ -25,10 +25,10 @@ block content
             if comments
                 section(style="width: 100%; gap: 10px; display: flex; flex-direction: column;")
                     each comment in comments
-                        div(style="display: flex; flex-direction: column; border: 1px solid #ccc; padding: 10px; border-radius: 5px; background: #fff;")
-                            div(style="display: flex; flex-direction: row; align-items: flex-end; gap: 10px;")
-                                h5= comment.author
-                                p.small= comment.createdAt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' })
+                        div(style="display: flex; flex-direction: column; border: 1px solid #ccc; padding: 10px; border-radius: 5px; background: #fff; gap: 10px")
+                            div(style="display: flex; flex-direction: row; gap: 10px; align-items: flex-end;")
+                                h5.mb-0= comment.author
+                                p.small.mb-0= comment.createdAt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' })
                             p(style='word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; max-width: 100%; margin: 0')= comment.content
 
 
