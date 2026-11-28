@@ -18,7 +18,8 @@ block content
                     strong #{user.first_name} #{user.last_name}
                     |  (Login: #{user.username})
                 if isAdmin
-                    a(href=`/users/user_delete?user_id=${user._id}`)
-                        button.btn.btn-primary(type=' submit') Delete
+                    form(method='POST', action='/users/user_delete')
+                        input(type='hidden', name='user_id', value=user._id)
+                        button.btn.btn-primary(type='submit') Delete
         else
             li Brak użytkowników w bazie.

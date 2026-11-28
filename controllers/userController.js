@@ -125,8 +125,8 @@ exports.getUserLogout = asyncHandler(async (req, res) => {
     res.render('user_logout_form', { title: "Gallery", loggedUser: req.loggedUser });
 });
 
-exports.getUserDelete = asyncHandler(async (req, res) => {
-    const userId = req.query.user_id;
+exports.postUserDelete = asyncHandler(async (req, res) => {
+    const userId = req.body.user_id;
     const userGalleries = await gallery.find({ owner: userId }).select('_id').exec();
 
     const galleryIds = userGalleries.map(g => g._id);
@@ -146,4 +146,3 @@ exports.getUserDelete = asyncHandler(async (req, res) => {
         });
     }
 });
-
