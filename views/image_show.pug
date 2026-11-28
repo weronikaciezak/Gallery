@@ -16,11 +16,12 @@ block content
             a(href=`/galleries/${image.gallery._id}` style='text-decoration: none; color: inherit;') View gallery
             hr
 
-            form(action=`/images/${image._id}/comments`, method="POST")
-                div(style='gap: 10px; display: flex; flex-direction: column;')
-                    textarea.form-control(name="content" rows="4" style="background: #fff;" placeholder="Post a comment...")
-                    div(style='display: flex; justify-content: flex-end; padding-bottom: 20px;')
-                        button.btn.btn-primary.btn-sm(type="submit") Post
+            if loggedUser
+                form(action=`/images/${image._id}/comments`, method="POST")
+                    div(style='gap: 10px; display: flex; flex-direction: column;')
+                        textarea.form-control(name="content" rows="4" style="background: #fff;" placeholder="Post a comment...")
+                        div(style='display: flex; justify-content: flex-end; padding-bottom: 20px;')
+                            button.btn.btn-primary.btn-sm(type="submit") Post
 
             if comments
                 section(style="width: 100%; gap: 10px; display: flex; flex-direction: column;")

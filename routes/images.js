@@ -161,7 +161,7 @@ router.get("/image_delete", authenticate, imageController.getImageDelete)
  *         description: Image not found
  */
 
-router.get("/image/:id", authenticate, imageController.getImageShow);
+router.get("/image/:id", imageController.getImageShow);
 
 /**
  * @swagger
@@ -178,6 +178,6 @@ router.get("/image/:id", authenticate, imageController.getImageShow);
  *         description: Unauthorized
  */
 
-router.get("/all", authenticate, imageController.getImages);
+router.get("/all", imageController.getImages);
 
 module.exports = router;

@@ -19,13 +19,6 @@ html(lang='pl-PL')
                     li(class="nav-item")
                         div(class="navbar-brand")
                             a(href="/images/all" style='text-decoration: none;') Gallery
-                ul(class="navbar-nav")
-                    if loggedUser
-                        li(class="nav-item")
-                            a(class="nav-link active" href='/users/user_logout') Logout (#{loggedUser.username})
-                    else
-                        li(class="nav-item")
-                            a(class="nav-link active" href='/users/user_login') Login
 
 
         div(class='row' style='width: 100%; margin: 0;')
@@ -85,6 +78,9 @@ html(lang='pl-PL')
                                 | Logout
                     else
                         .sb-section
+                            a.sb-link(href='/images/all')
+                                i.ti.ti-home(aria-hidden='true')
+                                | Home
                             a.sb-link(href='/users/user_add')
                                 i.ti.ti-user-plus(aria-hidden='true')
                                 | Create account
