@@ -5,7 +5,7 @@ body {
 }
 
 a {
-  color: #d694d3;
+  color: #e596c5;
 }
 
 * {
@@ -115,4 +115,14 @@ a {
 
 .sb-link.sb-logout:hover {
   background: #fdf0ee;
+}
+
+.btn-primary {
+  --bs-btn-bg: #e596c5;
+  --bs-btn-border-color: #d65ca8;
+  --bs-btn-hover-bg: #bd478f;
+  --bs-btn-hover-border-color: #bd478f;
+  --bs-btn-active-bg: #a93c7e;
+  --bs-btn-active-border-color: #a93c7e;
+  --bs-btn-color: #fff;
 }
