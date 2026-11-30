@@ -4,7 +4,7 @@ block content
     div(style='display: flex; flex-direction: row; width: 100%; gap: 10px;')
 
         div(style='width:60%; height: 90vh; overflow: hidden; display: flex; align-items: flex-start; justify-content: center;')
-            img(src=image.path alt=image.path style='display:block; max-width:100%; max-height: 100%; object-fit:scale-down;')
+            img(src=image.fullUrl alt=image.path style='display:block; max-width:100%; max-height: 100%; object-fit:scale-down;')
 
         div(style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background: #f8f9fa; width: 40%; height: 90vh; overflow-y: auto;')
 
@@ -13,7 +13,9 @@ block content
             h2=image.name
             h6=image.description
             h8=image.gallery.owner.username
-            a(href=`/galleries/${image.gallery._id}` style='text-decoration: none; color: inherit;') View gallery
+
+            div
+                a(href=`/galleries/${image.gallery._id}` style='text-decoration: none; color: inherit;') View gallery
             hr
 
             if loggedUser

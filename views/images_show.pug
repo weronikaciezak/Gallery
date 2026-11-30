@@ -12,7 +12,7 @@ block content
                     each image in col
                         div.image-card(style='width: 100%; background: #f8f9fa; border-radius: 5px; overflow: hidden; position: relative;')
                             a(href=`/images/image/${image._id}` style='text-decoration: none; color: inherit; display: block; position: relative;')
-                                img.gallery-img(src=image.path alt=image.name style='display: block; width: 100%; height: auto;')
+                                img.gallery-img(src=image.thumbUrl alt=image.name style='display: block; width: 100%; height: auto;')
                                 div.image-overlay
                                     h3.overlay-title #{image.name}
                                     p.overlay-desc #{image.description}
@@ -53,4 +53,5 @@ block content
                                                 button.btn.btn-primary(type='submit') Save
     else
         p No images yet.
+
 

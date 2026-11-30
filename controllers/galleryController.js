@@ -6,6 +6,7 @@ const comment = require("../models/comment");
 const asyncHandler = require("express-async-handler");
 const { body, validationResult } = require("express-validator");
 const {errors} = require("formidable");
+const { deleteImageFile } = require("../services/imageStorage");
 
 const renderGalleryForm = async (res, data = {}, errors = [], messages = []) => {
     const allUsers = await user.find().sort({ last_name: 1 }).exec();
@@ -113,6 +114,8 @@ exports.getGalleryDelete = asyncHandler(async (req, res) => {
     const galleryImages = await image.find({ gallery: galleryId }).select("_id").exec();
     const imageIds = galleryImages.map(img => img._id);
 
+    const galleryImageFiles = await image.find({ gallery: galleryId }).select("path").exec();
+    await Promise.all(galleryImageFiles.map(deleteImageFile));
     await comment.deleteMany({ image: { $in: imageIds } });
     await image.deleteMany({ gallery: galleryId });
 

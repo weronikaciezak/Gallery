@@ -2,18 +2,15 @@ var express = require('express');
 var router = express.Router();
 const authenticate = require("../middleware/authenticate");
 const multer = require('multer');
-const path = require('path');
 const imageController = require("../controllers/imageController");
 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => cb(null, 'public/images'),
-    filename: (req, file, cb) => {
-        // const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        // cb(null, uniqueSuffix + path.extname(file.originalname));
-        cb(null, file.originalname);
-    }
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 10 * 1024 * 1024,
+        files: 1
+    },
 });
-const upload = multer({ storage: storage });
 
 /**
  * @swagger

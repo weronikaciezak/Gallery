@@ -34,6 +34,7 @@ const galleriesRouter = require('./routes/galleries');
 const statsRouter = require('./routes/stats');
 const commentsRouter = require('./routes/comments');
 const setLoggedUser = require('./middleware/setLoggedUser');
+const { uploadDirectory } = require('./services/imageStorage');
 
 // const mongoDB = "mongodb://mongo:27017/GalleryDB"; // for app running in Docker container
 const mongoDB = "mongodb://localhost:27017/GalleryDB" || "mongodb://mongo:27017/GalleryDB"; // for app locally
@@ -44,6 +45,7 @@ main().catch((err) => {console.log(err)});
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use("/uploads", express.static(path.join(__dirname, uploadDirectory)));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cookieParser());
