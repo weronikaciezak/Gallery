@@ -6,6 +6,7 @@ const { body, validationResult } = require("express-validator");
 const image = require("../models/image");
 const gallery = require("../models/gallery");
 const setLoggedUser = require("../middleware/setLoggedUser");
+const { deleteImageFile } = require("../services/imageStorage");
 
 exports.userList = asyncHandler(async (req, res) => {
     const allUsers = await user.find({}).exec();
@@ -132,6 +133,8 @@ exports.postUserDelete = asyncHandler(async (req, res) => {
     const galleryIds = userGalleries.map(g => g._id);
 
     if (galleryIds.length > 0) {
+        const userImages = await image.find({ gallery: { $in: galleryIds } }).select("path").exec();
+        await Promise.all(userImages.map(deleteImageFile));
         await image.deleteMany({ gallery: { $in: galleryIds } });
     }
     await gallery.deleteMany({ owner: userId });

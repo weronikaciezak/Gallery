@@ -1,4 +1,5 @@
 const mongoose = require ("mongoose");
+const mongooseLeanVirtuals = require('mongoose-lean-virtuals');
 
 const Schema = mongoose.Schema;
 
@@ -12,5 +13,15 @@ const ImageSchema = new Schema ({
 ImageSchema.statics.findForGallery = function(galleryId) {
     return this.find({ gallery: galleryId }).exec();
 };
+
+ImageSchema.virtual('thumbUrl').get(function () {
+    return `/uploads/thumb/${this.path}`;
+});
+
+ImageSchema.virtual('fullUrl').get(function () {
+    return `/uploads/full/${this.path}`;
+});
+
+ImageSchema.plugin(mongooseLeanVirtuals);
 
 module.exports = mongoose.model("Image", ImageSchema);

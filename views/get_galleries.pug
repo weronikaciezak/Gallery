@@ -96,14 +96,14 @@ block content
                     .gallery-mosaic
                         if gallery.images && gallery.images.length > 0
                             .mosaic-left
-                                img.mosaic-img(src=gallery.images[0].path alt=gallery.name)
+                                img.mosaic-img(src=gallery.images[0].thumbUrl alt=gallery.name)
                             .mosaic-right
                                 if gallery.images.length > 1
                                     .mosaic-top
-                                        img.mosaic-img(src=gallery.images[1].path alt=gallery.name)
+                                        img.mosaic-img(src=gallery.images[1].thumbUrl alt=gallery.name)
                                 if gallery.images.length > 2
                                     .mosaic-bottom
-                                        img.mosaic-img(src=gallery.images[2].path alt=gallery.name)
+                                        img.mosaic-img(src=gallery.images[2].thumbUrl alt=gallery.name)
                         else
                             .mosaic-empty
                                 div(style='display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;')

@@ -1,16 +1,16 @@
 const asyncHandler = require("express-async-handler");
 const {body, validationResult} = require("express-validator");
-const formidable = require("formidable");
-const path = require("path");
-
+const path = require("node:path");
 const gallery = require("../models/gallery");
 const user = require("../models/user");
 const image = require("../models/image");
 const comment = require("../models/comment");
+const { deleteImageFile, saveImage } = require("../services/imageStorage");
+const crypto = require("node:crypto");
 
 exports.getImageList = asyncHandler(async (req, res, next) => {
     const allImages = await image.find({}).exec();
-    res.render("image_list", { title: "List fo all images:", image_list: allImages });
+    res.render("image_list", { title: "List fo all uploads:", image_list: allImages });
 });
 
 
@@ -38,6 +38,13 @@ exports.postImageAdd = [
         const errors = validationResult(req);
 
         if (!errors.isEmpty()) {
+            if (req.file) {
+                try {
+                    await deleteImageFile({ path: `${req.file.filename}` });
+                } catch (error) {
+                    return next(error);
+                }
+            }
             return res.render("image_add_form", {
                 title: "Add Image",
                 messages: errors.array().map(err => err.msg),
@@ -53,15 +60,22 @@ exports.postImageAdd = [
                     galleries: await gallery.findForUser(req.user)
                 });
             }
+            const filename = `${crypto.randomUUID()}${path.extname(req.file.originalname).toLowerCase()}`;
+            await saveImage(req.file.buffer, filename);
 
             const newImage = new image({
                 name: req.body.name,
                 description: req.body.description,
-                path: '/images/' + req.file.filename,
+                path: filename,
                 gallery: req.body.gallery
             });
 
-            await newImage.save();
+            try {
+                await newImage.save();
+            } catch (error) {
+                await deleteImageFile(newImage.path);
+                throw error;
+            }
 
             res.render("image_add_form", {
                 title: "Add Image",
@@ -105,6 +119,7 @@ exports.getImageDelete = asyncHandler(async (req, res, next) => {
     let doc = await image.findOneAndDelete(filter);
 
     if (doc) {
+        await deleteImageFile(doc);
         await comment.deleteMany({ image: req.query.image_id });
 
         if (currentGalleryId) {
@@ -131,7 +146,6 @@ exports.getImageShow = asyncHandler(async (req, res, next) => {
 });
 
 exports.getImages = asyncHandler(async (req, res, next) => {
-    res.render("discover", {
-        images: await image.find({}).sort({ updatedAt: -1 }).populate({ path: "gallery", populate: { path: "owner" } }).exec(),
-    })
+    const images = await image.find({}).sort({ updatedAt: -1 }).lean({ virtuals: true });
+    res.render("discover", { images });
 });
